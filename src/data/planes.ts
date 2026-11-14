@@ -82,14 +82,14 @@ export const planes: Plan[] = [
     incluye: [
       "Existencias por talla, color o presentación, con foto",
       "Compras al proveedor: recibir mercadería y pagos por abonos",
-      "Pedidos, cobros y saldos por cliente",
-      "Cobro por transferencia con comprobante que sube el cliente",
+      "Pedidos, cobros por transferencia y saldos por cliente",
+      "Facturación electrónica SRI: 30 facturas al mes incluidas",
       "Hasta 5 usuarios. La vendedora vende; compras y stock solo usted",
       "Primer mes gratis",
     ],
     complementos: [
-      { nombre: "Facturación SRI (hasta 350 facturas al mes)", precio: "+$10/mes" },
-      { nombre: "Facturación SRI ilimitada", precio: "+$18/mes" },
+      { nombre: "Más facturas SRI (hasta 350 al mes)", precio: "+$10/mes" },
+      { nombre: "Facturas SRI ilimitadas", precio: "+$18/mes" },
       { nombre: "Se lo dejamos listo: cargamos su catálogo con tallas, colores y fotos", precio: "$60–100 una vez" },
       { nombre: "Usuario adicional (desde el sexto)", precio: "$6.99/mes" },
     ],
@@ -98,7 +98,7 @@ export const planes: Plan[] = [
 
 export const aMedida = {
   nombre: "Sistema Web a Medida",
-  desde: 800,
+  desde: 500,
   descripcion:
     "Lógica propia, paneles de administración, pagos o integraciones con otros sistemas.",
 };

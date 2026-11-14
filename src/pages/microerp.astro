@@ -43,7 +43,7 @@ const dia = [
   },
   {
     titulo: "Factura",
-    detalle: "Con el complemento SRI, si el cliente pide factura la emite con un botón. Si no la pide, no se envía nada.",
+    detalle: "Si el cliente pide factura, la emite con un botón: 30 facturas al mes van incluidas. Si no la pide, no se envía nada.",
   },
 ];
 
@@ -91,7 +91,7 @@ const preguntas = [
   {
     pregunta: "¿Incluye facturación electrónica?",
     respuesta:
-      "Es un complemento: $10 al mes hasta 350 facturas al mes, o $18 al mes sin límite. Vende y cobra normal, y la factura electrónica sale solo cuando toca «Emitir factura electrónica», para el cliente que la pide. Necesita su firma electrónica vigente (archivo .p12).",
+      "Sí: 30 facturas electrónicas al mes van incluidas en la mensualidad. Si necesita más, son $10 al mes hasta 350 facturas al mes, o $18 al mes sin límite. Vende y cobra normal, y la factura electrónica sale solo cuando toca «Emitir factura electrónica», para el cliente que la pide. Necesita su firma electrónica vigente (archivo .p12).",
   },
   {
     pregunta: "¿Cuántos usuarios puedo tener?",
@@ -123,7 +123,7 @@ const preguntas = [
 
 <Layout
   title="MicroERP: inventario y ventas para su tienda | RysthDesign"
-  description="Sistema de inventario, compras y ventas para tiendas de zapatos, cosméticos, tecnología y suplementos en Ecuador. Stock por talla y color, compras y cobros; facturación SRI opcional. USD 300 de instalación en dos pagos y $25 al mes."
+  description="Sistema de inventario, compras y ventas para tiendas de zapatos, cosméticos, tecnología y suplementos en Ecuador. Stock por talla y color, compras, cobros y facturación SRI incluida (30 al mes). USD 300 de instalación en dos pagos y $25 al mes."
 >
   <!-- Hero -->
   <section class="hero border-b border-slate">
@@ -367,8 +367,8 @@ const preguntas = [
         <p class="text-body max-w-[48ch] text-smoke">
           La instalación se paga en dos partes. La segunda, solo cuando su sistema
           ya está funcionando. Después, una mensualidad con actualizaciones,
-          respaldos y ayuda por WhatsApp si algo falla. La facturación SRI
-          es un adicional.
+          respaldos, ayuda por WhatsApp si algo falla y 30 facturas
+          electrónicas SRI al mes.
         </p>
         <Button href={demo} target="_blank" rel="noopener noreferrer" variant="primary" class="self-start">
           Pedir una demo por Meet

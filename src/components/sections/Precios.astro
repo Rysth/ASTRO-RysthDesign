@@ -74,7 +74,7 @@ import { waLink } from "@/data/site.ts";
                 </p>
                 <p class="font-mono text-small text-white">
                   + ${plan.mensual}/mes
-                  <span class="text-smoke">· hosting y soporte</span>
+                  <span class="text-smoke">· hosting y soporte{plan.slug === "microerp" && " · 30 facturas SRI"}</span>
                 </p>
               </>
             ) : (
