@@ -78,7 +78,7 @@ export const planes: Plan[] = [
     mensual: 25,
     nota: "Instalación en 2 pagos de $150",
     paraQuien:
-      "Para tiendas de zapatos, cosméticos, tecnología o suplementos. Sabe cuánto le queda de cada talla, color o sabor, qué vendió cada vendedora y quién le debe.",
+      "Para tiendas de zapatos, cosméticos, tecnología o suplementos. Sabe cuánto le queda de cada talla, color o sabor, qué vendió cada vendedora y quién le debe. Un sistema base ya probado que adaptamos a su negocio.",
     incluye: [
       "Existencias por talla, color o presentación, con foto",
       "Compras al proveedor: recibir mercadería y pagos por abonos",
@@ -92,6 +92,7 @@ export const planes: Plan[] = [
       { nombre: "Facturas SRI ilimitadas", precio: "+$18/mes" },
       { nombre: "Se lo dejamos listo: cargamos su catálogo con tallas, colores y fotos", precio: "$60–100 una vez" },
       { nombre: "Usuario adicional (desde el sexto)", precio: "$6.99/mes" },
+      { nombre: "Ajustes a su negocio: campos, reportes o pantallas propias", precio: "se cotiza aparte" },
     ],
   },
 ];
