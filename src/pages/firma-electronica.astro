@@ -1,0 +1,375 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Button from "@/components/ui/Button.astro";
+import Chevron from "@/components/ui/Chevron.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import CtaFinal from "@/components/sections/CtaFinal.astro";
+import { waLink } from "@/data/site.ts";
+import { vigencias, desdeFirma, precio, mensajeFirma } from "@/data/firmas.ts";
+
+const url = new URL("/firma-electronica/", Astro.site).toString();
+const contacto = waLink(mensajeFirma);
+const pedir = (vigencia: string) =>
+  waLink(`Hola, quiero sacar mi firma electrónica de ${vigencia}.`);
+
+const pasos = [
+  { titulo: "Escríbeme", detalle: "Por WhatsApp, y elige la vigencia que necesitas." },
+  { titulo: "Envía tus datos", detalle: "Cédula, correo y celular. Si es para facturar, dímelo: la firma lleva tu RUC." },
+  { titulo: "Paga", detalle: "Por transferencia o depósito, antes de emitir la firma." },
+  { titulo: "Valida tu identidad", detalle: "Te envío un enlace y te tomas la foto con la cámara de tu celular." },
+  { titulo: "Descarga tu firma", detalle: "El archivo .p12 y su clave, listos para facturar o firmar documentos." },
+];
+
+const usos = [
+  "Facturación electrónica en el SRI",
+  "Firmar documentos y contratos en PDF",
+  "Trámites en línea que piden firma electrónica",
+  "Persona natural, con o sin RUC",
+];
+
+const preguntas = [
+  {
+    pregunta: "¿Cuánto cuesta la firma electrónica?",
+    respuesta: `Desde ${precio(desdeFirma)} la de 7 días. La de 1 año cuesta ${precio(18.5)} y la de 2 años ${precio(28.5)}. Son precios finales: no se cobra IVA aparte.`,
+  },
+  {
+    pregunta: "¿Tengo que ir a una oficina?",
+    respuesta:
+      "No. Todo se hace desde tu celular: validas tu identidad con la cámara (biometría) en el enlace que te envío y descargas tu firma desde ahí.",
+  },
+  {
+    pregunta: "¿Sirve para facturar en el SRI?",
+    respuesta:
+      "Sí. Es un archivo .p12 que puedes cargar en tu sistema de facturación electrónica. Si la usarás para facturar, avísame antes de pedirla: la firma se emite con tu RUC (cédula + 001) y eso no se puede agregar después.",
+  },
+  {
+    pregunta: "¿Qué necesito para sacarla?",
+    respuesta:
+      "Tu cédula vigente, un correo y un celular tuyos y un celular con cámara e internet. Revisa bien el correo y el celular: después de enviar la solicitud no se pueden cambiar.",
+  },
+  {
+    pregunta: "¿Quiénes no pueden usar la biometría?",
+    respuesta:
+      "Los extranjeros con residencia temporal, las personas con una discapacidad registrada en la cédula y los representantes legales. En esos casos se tramita con documentos: foto de la cédula por ambos lados y una selfie sosteniéndola.",
+  },
+  {
+    pregunta: "¿Y si soy representante legal de una empresa?",
+    respuesta:
+      "También se puede, con documentos de la empresa. Escríbeme por WhatsApp y te doy el precio y los requisitos.",
+  },
+  {
+    pregunta: "¿Qué pasa cuando se vence?",
+    respuesta:
+      "Te aviso y la renovamos sin volver a llenar tus datos. La firma vencida no se puede extender: hay que renovarla antes de que deje de servir.",
+  },
+  {
+    pregunta: "¿Atienden en todo Ecuador?",
+    respuesta:
+      "Sí. Estoy en Guayaquil, pero como todo es en línea, la sacas desde cualquier ciudad del país.",
+  },
+];
+
+const schemaServicio = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${url}#servicio`,
+  name: "Firma electrónica en archivo .p12",
+  serviceType: "Firma electrónica",
+  description:
+    "Firma electrónica para persona natural en Ecuador, con validación de identidad por biometría desde el celular. Sirve para la facturación electrónica del SRI y para firmar documentos.",
+  url,
+  image: new URL("/og/firma-electronica.png", Astro.site).toString(),
+  areaServed: { "@type": "Country", name: "Ecuador" },
+  provider: {
+    "@type": "ProfessionalService",
+    name: "RysthDesign",
+    url: new URL("/", Astro.site).toString(),
+  },
+  offers: vigencias.map((v) => ({
+    "@type": "Offer",
+    name: `Firma electrónica ${v.nombre}`,
+    price: v.precio.toFixed(2),
+    priceCurrency: "USD",
+    availability: "https://schema.org/InStock",
+    url: `${url}#precios`,
+  })),
+};
+
+const schemaPreguntas = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: preguntas.map((p) => ({
+    "@type": "Question",
+    name: p.pregunta,
+    acceptedAnswer: { "@type": "Answer", text: p.respuesta },
+  })),
+};
+
+const schemaMigas = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: new URL("/", Astro.site).toString() },
+    { "@type": "ListItem", position: 2, name: "Firma electrónica", item: url },
+  ],
+};
+---
+
+<Layout
+  title={`Firma electrónica en Ecuador desde ${precio(desdeFirma)}, desde tu celular | RysthDesign`}
+  description={`Saca tu firma electrónica (.p12) en línea, sin ir a una oficina: validas tu identidad con la cámara del celular. Para facturar en el SRI y firmar documentos. 1 año ${precio(18.5)}. Todo Ecuador.`}
+  image="/og/firma-electronica.png"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaServicio)} />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaPreguntas)} />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaMigas)} />
+  </Fragment>
+
+  <!-- Hero -->
+  <section class="hero border-b border-slate">
+    <div
+      class="mx-auto grid max-w-screen-xl items-center gap-12 px-4 pb-16 pt-12 md:px-6 md:pb-24 md:pt-16 lg:grid-cols-[1.3fr_1fr] lg:gap-16"
+    >
+      <div data-reveal class="flex flex-col items-start gap-6">
+        <Eyebrow text="Firma electrónica · Todo Ecuador" />
+        <h1 class="text-display text-white">Tu firma electrónica, desde tu celular.</h1>
+        <p class="text-body max-w-[52ch] text-smoke">
+          Validas tu identidad con la cámara y descargas tu firma en archivo
+          <span class="text-white">.p12</span>, sin ir a ninguna oficina. Sirve para
+          facturar en el SRI y firmar documentos. Te acompaño por WhatsApp en todo
+          el proceso.
+        </p>
+        <div class="flex flex-wrap items-center gap-6">
+          <Button href={contacto} target="_blank" rel="noopener noreferrer" variant="primary">
+            Pedir mi firma por WhatsApp
+          </Button>
+          <Button href="#precios" variant="secondary">
+            Ver precios
+            <Chevron size={10} class="rotate-180" />
+          </Button>
+        </div>
+        <p class="font-mono text-small text-smoke">
+          Desde <span class="text-white">{precio(desdeFirma)}</span> · 1 año
+          <span class="text-white">{precio(18.5)}</span> · precio final, sin IVA aparte.
+        </p>
+      </div>
+
+      <!-- Celular validando la identidad -->
+      <div data-reveal class="flex justify-center lg:justify-end" aria-hidden="true">
+        <svg viewBox="0 0 330 520" class="phone h-auto w-[220px] md:w-[260px]">
+          <rect x="5" y="5" width="320" height="510" rx="46" class="phone-body" stroke-width="6" />
+          <rect x="20" y="20" width="290" height="480" rx="34" class="phone-screen" />
+          <circle cx="165" cy="190" r="78" class="face-ring" stroke-width="4" />
+          <circle cx="165" cy="168" r="30" class="face" />
+          <path d="M110 242 q55 -50 110 0" class="face" />
+          <g fill="none" stroke="#22c55e" stroke-width="7" stroke-linecap="round">
+            <path d="M75 120 v-30 h30" /><path d="M225 90 h30 v30" />
+            <path d="M75 260 v30 h30" /><path d="M225 290 h30 v-30" />
+          </g>
+          <circle cx="165" cy="355" r="30" fill="#22c55e" />
+          <path d="M150 356 l10 10 l20 -22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="65" y="415" width="200" height="46" rx="23" fill="#6c35ff" />
+          <text x="165" y="445" fill="#fff" font-family="Inter, sans-serif" font-weight="600" font-size="20" text-anchor="middle">Firma lista</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Para qué sirve -->
+  <section class="mx-auto max-w-screen-xl px-4 py-16 md:px-6 md:py-24">
+    <SectionHeader
+      eyebrow="Para qué sirve"
+      title="Firma electrónica válida para el SRI y tus documentos"
+      description="Es tu firma en un archivo con clave: la cargas en tu sistema de facturación o la usas para firmar PDF."
+    />
+    <ul data-reveal class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        usos.map((uso) => (
+          <li class="flex items-start gap-2 rounded-card border border-slate bg-carbon p-6 text-small text-white">
+            <Chevron size={12} color="senal" class="mt-1" />
+            {uso}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Precios -->
+  <section id="precios" class="scroll-mt-16 border-y border-slate bg-carbon">
+    <div class="mx-auto grid max-w-screen-xl gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+      <div data-reveal class="flex flex-col gap-6">
+        <Eyebrow text="Precios" />
+        <h2 class="text-h2 text-white">Precio de la firma electrónica en Ecuador</h2>
+        <p class="text-body max-w-[48ch] text-smoke">
+          Para persona natural, con o sin RUC. Precios finales en dólares: no se
+          cobra IVA aparte. Se paga por transferencia o depósito antes de emitir la
+          firma.
+        </p>
+        <p class="text-small text-smoke">
+          ¿Representante legal de una empresa?
+          <a
+            href={waLink("Hola, soy representante legal y quiero el precio de la firma electrónica.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-white underline underline-offset-4"
+          >Pregúntame el precio</a>.
+        </p>
+      </div>
+
+      <div data-reveal class="flex flex-col rounded-card border border-violeta bg-void">
+        <ul>
+          {
+            vigencias.map((v) => (
+              <li class:list={["border-b border-slate last:border-b-0", v.destacada && "bg-violeta/10"]}>
+                <a
+                  href={pedir(v.nombre)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-between gap-4 px-6 py-4 transition-colors duration-150 ease-out hover:bg-violeta/5"
+                >
+                  <span class="flex flex-col">
+                    <span class="flex flex-wrap items-center gap-x-2 gap-y-1 text-body font-medium text-white">
+                      Firma de {v.nombre}
+                      {v.destacada && (
+                        <span class="whitespace-nowrap rounded-full bg-violeta px-2 py-0.5 font-mono text-eyebrow uppercase text-white">
+                          La más pedida
+                        </span>
+                      )}
+                    </span>
+                    {v.detalle && <span class="text-small text-smoke">{v.detalle}</span>}
+                  </span>
+                  <span class="shrink-0 font-display text-h3 text-white">{precio(v.precio)}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo se saca -->
+  <section class="mx-auto max-w-screen-xl px-4 py-16 md:px-6 md:py-24">
+    <SectionHeader
+      eyebrow="Cómo la obtienes"
+      title="Cómo sacar tu firma electrónica en línea"
+      description="Cinco pasos, todos desde tu celular. Te acompaño por WhatsApp en cada uno."
+    />
+    <ol data-reveal class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        pasos.map((paso, i) => (
+          <li class="flex flex-col gap-3 border-t border-slate pt-4">
+            <span class="flex items-center gap-2 font-mono text-small text-violeta">
+              <Chevron size={12} />
+              {i + 1}
+            </span>
+            <h3 class="text-h3 text-white">{paso.titulo}</h3>
+            <p class="text-small text-smoke">{paso.detalle}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Requisitos -->
+  <section class="border-y border-slate bg-carbon">
+    <div class="mx-auto flex max-w-screen-xl flex-col gap-12 px-4 py-16 md:px-6 md:py-24">
+      <SectionHeader
+        eyebrow="Requisitos"
+        title="Qué necesitas"
+        description="Según tu caso, se tramita con la cámara (biometría) o con fotos de tus documentos."
+      />
+      <div data-reveal class="grid gap-6 lg:grid-cols-2">
+        <div class="flex flex-col gap-4 rounded-card border border-slate bg-void p-6">
+          <h3 class="text-h3 text-white">Con la cámara (biometría)</h3>
+          <ul class="flex flex-col gap-3">
+            {
+              [
+                "Cédula ecuatoriana vigente",
+                "Un correo y un celular tuyos, que revises seguido",
+                "Un celular con cámara e internet",
+                "Si es para facturar: tu RUC activo",
+              ].map((item) => (
+                <li class="flex items-start gap-2 text-small text-white">
+                  <Chevron size={12} color="senal" class="mt-1" />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="flex flex-col gap-4 rounded-card border border-slate bg-void p-6">
+          <h3 class="text-h3 text-white">Con documentos</h3>
+          <p class="text-small text-smoke">
+            Para extranjeros con residencia temporal, personas con discapacidad
+            registrada en la cédula y representantes legales.
+          </p>
+          <ul class="flex flex-col gap-3">
+            {
+              [
+                "Foto de la cédula por ambos lados",
+                "Una selfie sosteniendo la cédula",
+                "Representante legal: documentos de la empresa",
+              ].map((item) => (
+                <li class="flex items-start gap-2 text-small text-white">
+                  <Chevron size={12} color="senal" class="mt-1" />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <p data-reveal class="max-w-[75ch] border-l-2 border-violeta pl-4 text-small text-smoke">
+        <span class="text-white">Antes de pagar, revisa bien tu correo y tu celular.</span>
+        Ahí te llegan el enlace y tu firma, y después de enviar la solicitud no se
+        pueden cambiar.
+      </p>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="mx-auto max-w-screen-xl px-4 py-16 md:px-6 md:py-24">
+    <SectionHeader eyebrow="Preguntas frecuentes" title="Dudas sobre la firma electrónica" />
+    <div class="mt-12 flex max-w-[75ch] flex-col gap-4">
+      {
+        preguntas.map((item) => (
+          <details class="group rounded-card border border-slate bg-carbon p-6">
+            <summary class="text-body flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-white">
+              <h3 class="text-body font-medium">{item.pregunta}</h3>
+              <span class="font-mono text-smoke transition-transform duration-150 ease-out group-open:rotate-45">+</span>
+            </summary>
+            <p class="text-small mt-4 text-smoke">{item.respuesta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaFinal titulo="¿La sacamos hoy? Escríbeme y te ayudo paso a paso." mensaje={mensajeFirma} />
+</Layout>
+
+<style>
+  .hero {
+    background: linear-gradient(180deg, var(--void) 0%, var(--carbon) 100%);
+  }
+  .phone {
+    filter: drop-shadow(0 24px 48px rgb(0 0 0 / 0.45));
+  }
+  .phone-body {
+    fill: #0b0b14;
+    stroke: #4b4b6e;
+  }
+  .phone-screen {
+    fill: #1a1640;
+  }
+  .face-ring {
+    fill: #2a1d6b;
+    stroke: #8f6bff;
+  }
+  .face {
+    fill: #b9a3ff;
+  }
+</style>

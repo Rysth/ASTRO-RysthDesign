@@ -21,9 +21,12 @@ interface Props {
   description?: string;
   canonical?: string;
   noindex?: boolean;
+  /** Imagen para compartir (ruta absoluta del sitio, p. ej. /og/firma.png). */
+  image?: string;
 }
 
-const { title, description, canonical, noindex = false } = Astro.props;
+const { title, description, canonical, noindex = false, image } = Astro.props;
+const imageURL = image ? new URL(image, Astro.site).toString() : undefined;
 const canonicalURL =
   canonical || new URL(Astro.url.pathname, Astro.site).toString();
 
@@ -31,8 +34,8 @@ const schema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: "RysthDesign",
-  image: "https://www.rysthdesign.com/favicon.png",
-  url: "https://www.rysthdesign.com/",
+  image: "https://rysthdesign.com/favicon.png",
+  url: "https://rysthdesign.com/",
   telephone: `+${WHATSAPP_NUMBER}`,
   address: {
     "@type": "PostalAddress",
@@ -105,7 +108,10 @@ const schema = {
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.rysthdesign.com/" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:site_name" content="RysthDesign" />
+    {imageURL && <meta property="og:image" content={imageURL} />}
     <meta property="og:title" content={title} />
     <meta
       property="og:description"
@@ -115,7 +121,8 @@ const schema = {
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://www.rysthdesign.com/" />
+    <meta property="twitter:url" content={canonicalURL} />
+    {imageURL && <meta property="twitter:image" content={imageURL} />}
     <meta property="twitter:title" content={title} />
     <meta
       property="twitter:description"
@@ -124,6 +131,7 @@ const schema = {
     />
 
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <slot name="head" />
   </head>
   <body>
     <Nav />

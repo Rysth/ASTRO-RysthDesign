@@ -4,7 +4,7 @@ Disallow: /api/
 Disallow: /admin/
 
 # Sitemaps
-Sitemap: https://www.rysthdesign.com/sitemap-index.xml
+Sitemap: https://rysthdesign.com/sitemap-index.xml
 
 # Rastreo optimizado
 Crawl-delay: 1
