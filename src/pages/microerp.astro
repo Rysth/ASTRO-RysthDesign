@@ -10,10 +10,12 @@ import { waLink } from "@/data/site.ts";
 import { planes, aMedida } from "@/data/planes.ts";
 import capturaExistencias from "@/assets/images/trabajos/microerp-existencias.png";
 import capturaPedido from "@/assets/images/trabajos/microerp-pedido.png";
+import capturaPanel from "@/assets/images/trabajos/microerp-panel.png";
+import capturaCelular from "@/assets/images/trabajos/microerp-celular.png";
 
 const plan = planes.find((p) => p.slug === "microerp")!;
-const demo = waLink(plan.mensaje);
-const pago = plan.setup / 2;
+const contacto = waLink(plan.mensaje);
+const demoUrl = "https://demo.rysthdesign.com";
 
 // Demo del hero: un modelo real del catálogo de prueba, talla × color.
 const tallas = [37, 38, 39, 40, 41];
@@ -26,32 +28,32 @@ const total = colores.reduce((s, c) => s + c.stock.reduce((a, b) => a + b, 0), 0
 
 const dia = [
   {
-    titulo: "Compras",
-    detalle: "Pide al proveedor con la cuadrícula de tallas y colores. Anota su número de factura.",
+    titulo: "Anota",
+    detalle: "Llega un pedido por redes, WhatsApp o en el local. Lo arma buscando por nombre o por código.",
   },
   {
-    titulo: "Recibe",
-    detalle: "Llega la mercadería: confirma lo que llegó, todo o una parte. El stock y el costo se actualizan solos.",
-  },
-  {
-    titulo: "Vende",
-    detalle: "Su vendedora arma el pedido con la foto de cada producto y se lo manda al cliente por WhatsApp.",
+    titulo: "Comparte",
+    detalle: "Le envía a su cliente el enlace de su pedido por WhatsApp: ve lo que pidió, cuánto debe y a qué cuenta transferir.",
   },
   {
     titulo: "Cobra",
-    detalle: "Efectivo, transferencia o abonos. El cliente sube la foto del comprobante y usted solo verifica.",
+    detalle: "Efectivo, transferencia o abonos. El cliente sube la foto del comprobante desde su enlace y usted solo verifica.",
   },
   {
-    titulo: "Factura",
-    detalle: "Si el cliente pide factura, la emite con un botón: 30 facturas al mes van incluidas. Si no la pide, no se envía nada.",
+    titulo: "Entrega",
+    detalle: "Marca el pedido como entregado y el stock baja solo. «Por atender» le muestra lo que falta cobrar o enviar.",
+  },
+  {
+    titulo: "Repone",
+    detalle: "Registra la compra al proveedor cuando llega la mercadería: el stock y el costo se actualizan solos.",
   },
 ];
 
 const tiendas = [
-  { rubro: "Zapatos", varia: "Talla y color", ejemplo: ["Negro · 39", "Café · 41"] },
+  { rubro: "Ropa y zapatos", varia: "Talla y color", ejemplo: ["Negro · 39", "M · Azul"] },
   { rubro: "Cosméticos", varia: "Tono y tamaño", ejemplo: ["Tono 220", "Mate · 30 ml"] },
-  { rubro: "Tecnología", varia: "Modelo y capacidad", ejemplo: ["128 GB", "Azul · 256 GB"] },
   { rubro: "Suplementos", varia: "Sabor y presentación", ejemplo: ["Vainilla · 2 lb", "Fresa · 5 lb"] },
+  { rubro: "Regalos y hogar", varia: "Por código", ejemplo: ["JG-102", "JG-103"] },
 ];
 
 const roles = [
@@ -62,7 +64,7 @@ const roles = [
       "Compra al proveedor y le paga por abonos",
       "Ajusta el stock con un motivo: conteo, daño o pérdida",
       "Crea productos, precios y variantes",
-      "Revisa facturas, cobros y quién le debe",
+      "Revisa cobros, ganancia y quién le debe",
     ],
   },
   {
@@ -79,56 +81,71 @@ const roles = [
 
 const preguntas = [
   {
+    pregunta: "¿Cómo lo pruebo antes de contratar?",
+    respuesta:
+      "Entre a demo.rysthdesign.com con el usuario demo@rysthdesign.com y la clave MicroERP2026. Es una tienda de prueba con datos inventados: cree pedidos, cobre y entregue sin miedo, porque se reinicia cada día.",
+  },
+  {
     pregunta: "¿Tengo que instalar algo?",
     respuesta:
       "No. MicroERP se abre en el navegador de su computadora, tablet o celular. Entra con su usuario y contraseña desde donde esté.",
   },
   {
-    pregunta: "¿Cómo ingreso mis productos?",
+    pregunta: "¿Tienen que venir a mi negocio?",
     respuesta:
-      "Usted mismo, desde la pantalla de Productos, con sus tallas, colores y fotos. Si prefiere no hacerlo, por $60–100 una sola vez cargamos su catálogo por usted.",
+      "No. Todo es remoto: configuramos su sistema, cargamos sus productos y le enseñamos a usarlo por videollamada, en un horario que acordamos. Si tiene dudas después, nos escribe por WhatsApp.",
   },
   {
-    pregunta: "¿Incluye facturación electrónica?",
+    pregunta: "¿Cómo ingreso mis productos?",
     respuesta:
-      "Sí: 30 facturas electrónicas al mes van incluidas en la mensualidad. Si necesita más, son $10 al mes hasta 350 facturas al mes, o $18 al mes sin límite. Vende y cobra normal, y la factura electrónica sale solo cuando toca «Emitir factura electrónica», para el cliente que la pide. Necesita su firma electrónica vigente (archivo .p12).",
+      "Nos los envía en nuestra plantilla de Excel y los cargamos: hasta 1000 van incluidos en la implementación. Si hay que escribirlos a mano, 100 van incluidos y cada 100 más cuestan $20. Después puede crear y editar productos usted mismo.",
+  },
+  {
+    pregunta: "¿MicroERP les escribe solo a mis clientes?",
+    respuesta:
+      "No. Usted comparte el enlace del pedido o el recibo en PDF por WhatsApp con un toque. MicroERP no le escribe a nadie por su cuenta.",
+  },
+  {
+    pregunta: "¿Emite facturas electrónicas?",
+    respuesta:
+      "Todavía no. La facturación electrónica del SRI llegará pronto como módulo adicional (+$6.99 al mes, hasta 500 facturas). Hoy MicroERP es para su control: el recibo que comparte no es factura ni nota de venta.",
   },
   {
     pregunta: "¿Cuántos usuarios puedo tener?",
     respuesta:
-      "Hasta 5 usuarios incluidos: usted y sus vendedoras, cada una con su propio usuario y viendo solo sus ventas. Desde el sexto, cada usuario adicional cuesta $6.99 al mes.",
+      "Hasta 5 usuarios incluidos: usted y su equipo, cada uno con su propio usuario. Su vendedora ve solo sus pedidos y no toca compras ni el stock.",
   },
   {
-    pregunta: "¿Incluye soporte?",
+    pregunta: "¿Qué incluye la mensualidad?",
     respuesta:
-      "Con la mensualidad recibe actualizaciones, respaldos y ayuda por WhatsApp si algo del sistema falla.",
+      "Alojamiento, actualizaciones, un respaldo diario de la base de datos y ayuda por WhatsApp.",
   },
   {
     pregunta: "¿Lo pueden adaptar a mi negocio?",
     respuesta:
-      "Sí. MicroERP es un sistema base ya probado, por eso se instala en días y no en meses. Si su negocio necesita algo más, como un campo, un reporte, una pantalla o una regla propia, lo cotizamos aparte y lo agregamos a su sistema. La base se mantiene y sigue recibiendo actualizaciones.",
+      "Sí. MicroERP es un sistema base ya probado, por eso se entrega en días y no en meses. Si su negocio necesita algo más, como un campo, un reporte, una pantalla o una regla propia, lo cotizamos aparte y lo agregamos a su sistema. La base se mantiene y sigue recibiendo actualizaciones.",
   },
   {
     pregunta: "¿Funciona sin internet?",
     respuesta:
-      "Necesita internet, igual que WhatsApp. Si la conexión se cae, MicroERP le avisa y vuelve solo apenas regresa.",
+      "Necesita internet, igual que WhatsApp.",
   },
   {
-    pregunta: "¿Cómo se paga la instalación?",
+    pregunta: "¿Cómo se paga?",
     respuesta:
-      "En dos pagos de $150 por transferencia: el primero al empezar y el segundo cuando su sistema ya está funcionando. El primer mes es gratis; la mensualidad de $25 empieza el segundo mes.",
+      "La implementación se paga completa, en un solo pago por transferencia, al empezar. En diciembre cuesta $75 e incluye el primer mes: la mensualidad de $25 empieza el segundo mes. Desde enero, la implementación cuesta $99. También puede pagar $250 por un año completo, con la implementación incluida.",
   },
   {
     pregunta: "¿Qué pasa si un día ya no lo quiero?",
     respuesta:
-      "No hay permanencia: avisa con un mes y deja de pagar. Le entregamos sus productos, clientes y ventas en Excel.",
+      "No hay permanencia: avisa antes de su próximo pago y deja de pagar. Le entregamos sus productos, clientes y ventas en Excel.",
   },
 ];
 ---
 
 <Layout
-  title="MicroERP: inventario y ventas para su tienda | RysthDesign"
-  description="Sistema de inventario, compras y ventas para tiendas de zapatos, cosméticos, tecnología y suplementos en Ecuador. Stock por talla y color, compras, cobros y facturación SRI incluida (30 al mes). USD 300 de instalación en dos pagos y $25 al mes."
+  title="MicroERP: pedidos, cobros e inventario para su negocio | RysthDesign"
+  description="Sistema para negocios que venden por redes sociales, WhatsApp o en su local en Ecuador: pedidos, cobros por transferencia con comprobante, quién le debe y stock por talla, color o código. Pruebe la demo gratis."
 >
   <!-- Hero -->
   <section class="hero border-b border-slate">
@@ -136,16 +153,16 @@ const preguntas = [
       class="mx-auto grid max-w-screen-xl items-center gap-12 px-4 pb-16 pt-12 md:px-6 md:pb-24 md:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-16"
     >
       <div data-reveal class="flex flex-col items-start gap-6">
-        <Eyebrow text="MicroERP · Inventario para tiendas" />
-        <h1 class="text-display text-white">Su stock exacto, talla por talla.</h1>
+        <Eyebrow text="MicroERP · Para quien vende por redes y en local" />
+        <h1 class="text-display text-white">Sus pedidos, cobros y stock en orden.</h1>
         <p class="text-body max-w-[50ch] text-smoke">
-          MicroERP lleva el inventario, las compras y las ventas de su tienda.
-          Cada venta descuenta del stock y cada compra lo suma. Sin cuaderno ni
-          Excel.
+          ¿Vende por Instagram, Facebook, TikTok, WhatsApp o en su local?
+          MicroERP anota cada pedido, le dice quién le debe y qué falta
+          entregar, y baja el stock al entregar. Sin cuaderno ni Excel.
         </p>
         <div class="flex flex-wrap items-center gap-6">
-          <Button href={demo} target="_blank" rel="noopener noreferrer" variant="primary">
-            Pedir una demo por Meet
+          <Button href={demoUrl} target="_blank" rel="noopener noreferrer" variant="primary">
+            Probar la demo gratis
           </Button>
           <Button href="#precio" variant="secondary">
             Ver precio
@@ -153,79 +170,32 @@ const preguntas = [
           </Button>
         </div>
         <p class="font-mono text-small text-smoke">
-          USD {plan.setup} de instalación en dos pagos + ${plan.mensual}/mes. Primer mes gratis.
-          <a href="/microerp/terminos" class="underline underline-offset-4 hover:text-white">Ver términos</a>.
+          Demo: <span class="text-white">demo@rysthdesign.com</span> · clave
+          <span class="text-white">MicroERP2026</span>. Datos de prueba que se reinician cada día.
         </p>
       </div>
 
-      <!-- Demo interactiva: tocar una talla = vender un par -->
-      <div data-reveal class="stock rounded-card border border-slate bg-carbon" data-stock>
-        <div class="flex items-center justify-between gap-4 border-b border-slate px-4 py-3">
-          <div class="flex min-w-0 flex-col">
-            <p class="truncate text-small font-medium text-white">Botín de gamuza</p>
-            <p class="font-mono text-eyebrow text-smoke">Existencias por talla y color</p>
-          </div>
-          <p class="shrink-0 text-right">
-            <span class="font-display text-h3 text-white" data-total>{total}</span>
-            <span class="block font-mono text-eyebrow text-smoke">pares en tienda</span>
-          </p>
+      <!-- Capturas de la demo: panel y lo que ve el cliente en su celular -->
+      <div data-reveal class="grid pb-8 pr-6 sm:pr-10">
+        <div class="col-start-1 row-start-1 self-start overflow-hidden rounded-card border border-slate shadow-2xl">
+          <Image
+            src={capturaPanel}
+            alt="Panel de MicroERP: vendido hoy, vendido este mes, lo que le deben y ganancia del mes"
+            widths={[640, 960, 1440]}
+            sizes="(min-width: 1024px) 640px, 100vw"
+            loading="eager"
+            class="block h-auto w-full"
+          />
         </div>
-
-        <div class="overflow-x-auto px-4 pb-4 pt-3">
-          <table class="w-full border-separate border-spacing-1">
-            <caption class="sr-only">Pares disponibles por color y talla</caption>
-            <colgroup>
-              <col class="w-[24%]" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th scope="col" class="px-2 text-left font-mono text-eyebrow font-normal text-smoke">Color</th>
-                {tallas.map((t) => (
-                  <th scope="col" class="font-mono text-eyebrow font-normal text-smoke">{t}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {colores.map((c) => (
-                <tr>
-                  <th scope="row" class="px-2 text-left font-normal">
-                    <span class="flex items-center gap-2 text-small text-white">
-                      <span class="swatch h-3 w-3 shrink-0 rounded-full" style={`background:${c.muestra}`} />
-                      {c.nombre}
-                    </span>
-                  </th>
-                  {c.stock.map((n, i) => (
-                    <td>
-                      <button
-                        type="button"
-                        class="cell w-full rounded-button border border-slate py-3 font-mono text-small"
-                        data-cell
-                        data-color={c.nombre}
-                        data-talla={tallas[i]}
-                        data-qty={n}
-                        disabled={n === 0}
-                      >
-                        {n === 0 ? "0" : n}
-                      </button>
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div class="flex items-center justify-between gap-4 border-t border-slate px-4 py-3">
-          <p class="min-w-0 text-small text-smoke" aria-live="polite" data-log>
-            Toque una talla para vender un par.
-          </p>
-          <button
-            type="button"
-            class="hidden shrink-0 font-mono text-eyebrow uppercase text-violeta transition-colors duration-150 ease-out hover:text-white"
-            data-reset
-          >
-            Reiniciar
-          </button>
+        <div class="col-start-1 row-start-1 -mr-6 mt-[38%] w-[30%] self-start justify-self-end overflow-hidden rounded-[1.25rem] border-4 border-carbon shadow-2xl sm:-mr-10">
+          <Image
+            src={capturaCelular}
+            alt="Enlace del pedido en el celular del cliente: productos, total, saldo pendiente y cuentas para transferir"
+            widths={[320, 480]}
+            sizes="200px"
+            loading="eager"
+            class="block aspect-[9/16] h-auto w-full object-cover object-top"
+          />
         </div>
       </div>
     </div>
@@ -259,8 +229,8 @@ const preguntas = [
     <div class="mx-auto flex max-w-screen-xl flex-col gap-12 px-4 py-16 md:px-6 md:py-24">
       <SectionHeader
         eyebrow="Capturas reales"
-        title="Así se ve con una zapatería"
-        description="Datos de prueba de una tienda con 150 combinaciones de talla y color."
+        title="Así se ve con una tienda de prueba"
+        description="Capturas de la demo, con datos inventados. Lo mismo que verá al entrar a demo.rysthdesign.com."
       />
 
       <figure data-reveal class="flex flex-col gap-3">
@@ -296,7 +266,7 @@ const preguntas = [
           <ul class="flex flex-col gap-3">
             {
               [
-                "El cliente subió la foto de su transferencia desde el enlace que le llegó por WhatsApp",
+                "El cliente subió la foto de su transferencia desde el enlace que usted le compartió por WhatsApp",
                 "La vendedora registró el pago y la tarea de verificar se cerró sola",
                 "Abajo ve cuánto ganó en esa venta",
               ].map((item) => (
@@ -316,13 +286,84 @@ const preguntas = [
   <section class="mx-auto max-w-screen-xl px-4 py-16 md:px-6 md:py-24">
     <SectionHeader
       eyebrow="Para qué tiendas"
-      title="Si su producto tiene variantes, es para usted"
-      description="La misma cuadrícula sirve para lo que cambie en su producto."
+      title="Si vende productos con variantes o códigos, es para usted"
+      description="Sabe cuánto le queda de cada talla, color, sabor o código. Pruébelo: toque una talla para vender un par."
     />
-    <dl data-reveal class="mt-12 grid border-t border-slate sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-12 grid items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
+      <!-- Demo interactiva: tocar una talla = vender un par -->
+    <div data-reveal class="stock rounded-card border border-slate bg-carbon" data-stock>
+      <div class="flex items-center justify-between gap-4 border-b border-slate px-4 py-3">
+        <div class="flex min-w-0 flex-col">
+          <p class="truncate text-small font-medium text-white">Botín de gamuza</p>
+          <p class="font-mono text-eyebrow text-smoke">Existencias por talla y color</p>
+        </div>
+        <p class="shrink-0 text-right">
+          <span class="font-display text-h3 text-white" data-total>{total}</span>
+          <span class="block font-mono text-eyebrow text-smoke">pares en tienda</span>
+        </p>
+      </div>
+
+      <div class="overflow-x-auto px-4 pb-4 pt-3">
+        <table class="w-full border-separate border-spacing-1">
+          <caption class="sr-only">Pares disponibles por color y talla</caption>
+          <colgroup>
+            <col class="w-[24%]" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" class="px-2 text-left font-mono text-eyebrow font-normal text-smoke">Color</th>
+              {tallas.map((t) => (
+                <th scope="col" class="font-mono text-eyebrow font-normal text-smoke">{t}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {colores.map((c) => (
+              <tr>
+                <th scope="row" class="px-2 text-left font-normal">
+                  <span class="flex items-center gap-2 text-small text-white">
+                    <span class="swatch h-3 w-3 shrink-0 rounded-full" style={`background:${c.muestra}`} />
+                    {c.nombre}
+                  </span>
+                </th>
+                {c.stock.map((n, i) => (
+                  <td>
+                    <button
+                      type="button"
+                      class="cell w-full rounded-button border border-slate py-3 font-mono text-small"
+                      data-cell
+                      data-color={c.nombre}
+                      data-talla={tallas[i]}
+                      data-qty={n}
+                      disabled={n === 0}
+                    >
+                      {n === 0 ? "0" : n}
+                    </button>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 border-t border-slate px-4 py-3">
+        <p class="min-w-0 text-small text-smoke" aria-live="polite" data-log>
+          Toque una talla para vender un par.
+        </p>
+        <button
+          type="button"
+          class="hidden shrink-0 font-mono text-eyebrow uppercase text-violeta transition-colors duration-150 ease-out hover:text-white"
+          data-reset
+        >
+          Reiniciar
+        </button>
+      </div>
+    </div>
+    <dl data-reveal class="grid border-t border-slate sm:grid-cols-2">
       {
         tiendas.map((t) => (
-          <div class="flex flex-col gap-3 border-b border-slate py-6 sm:pr-6 lg:border-b-0">
+          <div class="flex flex-col gap-3 border-b border-slate py-6 sm:pr-6">
             <dt class="text-h3 font-display text-white">{t.rubro}</dt>
             <dd class="text-small text-smoke">{t.varia}</dd>
             <dd class="flex flex-wrap gap-2">
@@ -336,6 +377,7 @@ const preguntas = [
         ))
       }
     </dl>
+    </div>
   </section>
 
   <!-- Roles -->
@@ -368,17 +410,22 @@ const preguntas = [
     <div class="mx-auto grid max-w-screen-xl gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
       <div data-reveal class="flex flex-col gap-6">
         <Eyebrow text="Precio" />
-        <h2 class="text-h2 text-white">Paga la segunda mitad cuando ya funciona.</h2>
+        <h2 class="text-h2 text-white">Se lo entregamos listo, con sus productos.</h2>
         <p class="text-body max-w-[48ch] text-smoke">
-          La instalación se paga en dos partes. La segunda, solo cuando su sistema
-          ya está funcionando. Después, una mensualidad con actualizaciones,
-          respaldos, ayuda por WhatsApp si algo falla y 30 facturas
-          electrónicas SRI al mes. ¿Su negocio necesita algo propio? Lo agregamos
-          sobre la base, con cotización aparte.
+          La implementación es remota: configuramos su sistema con su logo,
+          cargamos sus productos y contactos, y le enseñamos a usarlo por
+          videollamada. Después, una mensualidad con alojamiento,
+          actualizaciones, respaldo diario y ayuda por WhatsApp. Sin
+          permanencia.
         </p>
-        <Button href={demo} target="_blank" rel="noopener noreferrer" variant="primary" class="self-start">
-          Pedir una demo por Meet
-        </Button>
+        <div class="flex flex-wrap items-center gap-6">
+          <Button href={contacto} target="_blank" rel="noopener noreferrer" variant="primary">
+            Pedir información por WhatsApp
+          </Button>
+          <Button href={demoUrl} target="_blank" rel="noopener noreferrer" variant="secondary">
+            Probar la demo
+          </Button>
+        </div>
         <p class="text-small text-smoke">
           Al contratar acepta los
           <a href="/microerp/terminos" class="underline underline-offset-4 hover:text-white">términos de MicroERP</a>.
@@ -388,21 +435,21 @@ const preguntas = [
       <div data-reveal class="flex flex-col rounded-card border border-violeta bg-void">
         <div class="grid grid-cols-2 border-b border-slate">
           <div class="flex flex-col gap-1 border-r border-slate p-6">
-            <p class="font-mono text-eyebrow uppercase text-smoke">Al empezar</p>
-            <p class="font-display text-h2 text-white">${pago}</p>
+            <p class="font-mono text-eyebrow uppercase text-smoke">Implementación (una vez)</p>
+            <p class="font-display text-h2 text-white">${plan.setup}</p>
           </div>
           <div class="flex flex-col gap-1 p-6">
-            <p class="font-mono text-eyebrow uppercase text-smoke">Cuando ya funciona</p>
-            <p class="font-display text-h2 text-white">${pago}</p>
+            <p class="font-mono text-eyebrow uppercase text-smoke">Mensualidad</p>
+            <p class="font-display text-h2 text-white">${plan.mensual}<span class="text-h3 text-smoke">/mes</span></p>
           </div>
         </div>
-        <div class="flex items-baseline justify-between gap-4 border-b border-slate p-6">
-          <p class="text-small text-white">
-            Mensualidad desde el segundo mes
-            <span class="block text-smoke">Sin permanencia. O $250 por un año.</span>
-          </p>
-          <p class="shrink-0 font-display text-h3 text-white">${plan.mensual}/mes</p>
-        </div>
+        <!-- Quitar al terminar diciembre -->
+        <p class="border-b border-slate bg-violeta/10 p-6 text-small text-white">
+          <span class="font-medium">Lanzamiento de diciembre:</span> implementación de $75 con el primer mes incluido.
+        </p>
+        <p class="border-b border-slate p-6 text-small text-smoke">
+          O <span class="text-white">$250 por un año</span>: 12 meses por el precio de 10, con la implementación incluida. Precios finales, sin IVA.
+        </p>
         <ul class="grid gap-3 p-6 sm:grid-cols-2">
           {
             plan.incluye.map((item) => (
@@ -438,7 +485,7 @@ const preguntas = [
 
   <!-- Preguntas -->
   <section class="mx-auto max-w-screen-xl px-4 py-16 md:px-6 md:py-24">
-    <SectionHeader eyebrow="Preguntas frecuentes" title="Antes de pedir la demo" />
+    <SectionHeader eyebrow="Preguntas frecuentes" title="Antes de contratar" />
     <div class="mt-12 flex max-w-[75ch] flex-col gap-4">
       {
         preguntas.map((item) => (
@@ -455,7 +502,7 @@ const preguntas = [
   </section>
 
   <CtaFinal
-    titulo="Le muestro MicroERP con productos como los suyos."
+    titulo="Pruebe la demo hoy y escríbame si le sirve."
     mensaje={plan.mensaje}
   />
 </Layout>

@@ -3,7 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import { CITY } from "@/data/site.ts";
 import { planes } from "@/data/planes.ts";
 
-const actualizado = "12 de noviembre de 2026";
+const actualizado = "5 de diciembre de 2026";
 const plan = planes.find((p) => p.slug === "microerp")!;
 const correo = "support@rysthdesign.com";
 
@@ -19,7 +19,7 @@ const secciones: Seccion[] = [
   {
     titulo: "1. El servicio",
     parrafos: [
-      "MicroERP es un sistema en línea para llevar el inventario, las compras, las ventas, los cobros y la facturación electrónica del SRI de un negocio. Se usa desde el navegador; RysthDesign lo aloja, lo mantiene y lo actualiza.",
+      "MicroERP es un sistema en línea para llevar los pedidos, los cobros, el inventario y las compras de un negocio. Se usa desde el navegador; RysthDesign lo aloja, lo mantiene y lo actualiza.",
       "Cada cliente tiene su propia base de datos, separada de la de los demás clientes.",
       "Podemos mejorar o cambiar funciones del sistema. Si un cambio quita algo importante que usted ya paga, le avisamos con al menos 30 días.",
     ],
@@ -27,30 +27,31 @@ const secciones: Seccion[] = [
   {
     titulo: "2. Instalación, mensualidad y pagos",
     parrafos: [
-      `Instalación: $${plan.setup}, en dos pagos de $${plan.setup / 2}. El primero al empezar; el segundo cuando su sistema ya está funcionando. Incluye la configuración con su logo, bodega y formas de pago, y hasta 5 usuarios. No incluye cargar su catálogo ni capacitaciones, salvo que se acuerden aparte.`,
-      `Mensualidad: $${plan.mensual} al mes desde el segundo mes (el primero es gratis), o $250 por un año completo. Incluye alojamiento, actualizaciones, respaldos y soporte según la sección 3.`,
+      `Implementación: $${plan.setup}, en un solo pago al empezar. Se hace de forma remota e incluye la configuración con su logo, bodega y formas de pago; hasta 5 usuarios; la carga de sus productos (hasta 1000 si los envía en nuestra plantilla de Excel, o 100 si hay que escribirlos, y $20 por cada 100 más) y sus contactos; y una capacitación por videollamada. Fotos, tallas y colores cargados a mano se cotizan aparte.`,
+      `Lanzamiento: si contrata en diciembre de 2026, la implementación cuesta $75 e incluye el primer mes de servicio.`,
+      `Mensualidad: $${plan.mensual} al mes, o $250 por un año completo con la implementación incluida. Incluye alojamiento, actualizaciones, respaldos y soporte según la sección 3.`,
     ],
     items: plan.complementos.map((c) => `${c.nombre}: ${c.precio}.`),
     despues: [
       "Los precios publicados son el precio final. El pago es por transferencia bancaria o el medio que le indiquemos; la mensualidad se paga por adelantado y el año completo, al inicio.",
       "Si un pago no llega a tiempo, le avisamos y tiene 7 días de gracia. Pasado ese plazo, el servicio puede suspenderse; sus datos se conservan según la sección 6.",
       "Los precios pueden cambiar con aviso de al menos 30 días, y el cambio se aplica desde el siguiente periodo que pague.",
-      "Sin permanencia: avisa con un mes y deja de pagar. No se devuelve el dinero de un periodo ya empezado ni el primer pago de la instalación una vez empezado el trabajo, salvo que la ley lo exija.",
+      "Sin permanencia: avisa antes de su próximo pago y deja de pagar. No se devuelve el dinero de un periodo ya empezado ni la implementación una vez empezado el trabajo, salvo que la ley lo exija.",
     ],
   },
   {
     titulo: "3. Soporte",
     parrafos: [
-      "Atendemos por WhatsApp los errores del sistema (algo que no funciona como debe), de lunes a viernes en horario de oficina.",
-      "Los planes no incluyen capacitaciones en vivo. La carga del catálogo y cualquier cambio a la medida son servicios aparte, con precio acordado antes de empezar.",
+      "Atendemos por WhatsApp los errores del sistema (algo que no funciona como debe) y sus dudas de uso, en los horarios que le indiquemos.",
+      "La capacitación incluida es una sesión por videollamada al entregar el sistema. Las sesiones adicionales y cualquier cambio a la medida son servicios aparte, con precio acordado antes de empezar.",
     ],
   },
   {
     titulo: "4. Sus responsabilidades",
     items: [
       "Cuidar sus usuarios y contraseñas, y avisarnos si cree que alguien más entró a su cuenta.",
-      "La información que registra: productos, precios, clientes, ventas y lo que factura.",
-      "Facturación electrónica: usted es el emisor ante el SRI. Responde por el contenido de sus facturas y notas de crédito, por su firma electrónica (.p12) y por mantenerla vigente, y por estar al día con sus obligaciones tributarias. MicroERP solo envía al SRI lo que usted decide emitir.",
+      "La información que registra: productos, precios, clientes y ventas.",
+      "Facturación electrónica (módulo adicional, cuando esté disponible y lo contrate): usted es el emisor ante el SRI. Responde por el contenido de sus facturas y notas de crédito, por su firma electrónica (.p12) y por mantenerla vigente, y por estar al día con sus obligaciones tributarias. MicroERP solo envía al SRI lo que usted decide emitir.",
       "Tener derecho a usar los datos personales que registra de sus propios clientes (ver sección 7).",
       "No usar MicroERP para actividades ilegales ni para intentar entrar a datos de otros clientes o dañar el sistema.",
     ],
@@ -59,14 +60,14 @@ const secciones: Seccion[] = [
     titulo: "5. Disponibilidad y respaldos",
     parrafos: [
       "Hacemos lo razonable para que MicroERP esté disponible todos los días, pero no podemos garantizar que nunca falle. Puede haber cortes por mantenimiento (de preferencia en la noche) o por fallas de terceros, como el proveedor del servidor, internet o los servicios del SRI.",
-      "Hacemos respaldos automáticos diarios de la base de datos y de los archivos, guardados en un lugar distinto del servidor principal.",
+      "Hacemos un respaldo automático diario de la base de datos (productos, clientes, pedidos, pagos), guardado en un lugar distinto del servidor principal. Las fotos y comprobantes subidos no forman parte de ese respaldo.",
     ],
   },
   {
     titulo: "6. Sus datos son suyos",
     parrafos: [
       "Todo lo que registra en MicroERP es suyo. No lo vendemos, no lo compartimos y no lo usamos para nada que no sea prestarle el servicio.",
-      "Al terminar el servicio, puede pedir dentro de 30 días una copia de sus productos, clientes y ventas en Excel, y de sus facturas electrónicas (XML y PDF). Pasados 60 días desde el fin del servicio, sus datos se eliminan de forma definitiva, incluidos los respaldos en su siguiente ciclo, salvo lo que la ley obligue a conservar.",
+      "Al terminar el servicio, puede pedir dentro de 30 días una copia de sus productos, clientes y ventas en Excel, y, si usó la facturación electrónica, de sus facturas (XML y PDF). Pasados 60 días desde el fin del servicio, sus datos se eliminan de forma definitiva, incluidos los respaldos en su siguiente ciclo, salvo lo que la ley obligue a conservar.",
     ],
   },
   {
@@ -74,7 +75,7 @@ const secciones: Seccion[] = [
     parrafos: [
       "Esta sección sigue la Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP) y su reglamento.",
       "Roles: usted es el responsable del tratamiento de los datos personales que registra en MicroERP (por ejemplo, nombre, cédula o RUC, teléfono, correo y dirección de sus clientes, proveedores y vendedoras). RysthDesign es el encargado del tratamiento: los trata solo por cuenta de usted y para prestar el servicio.",
-      "Para qué se tratan: solo para que MicroERP funcione. Esto incluye guardar los datos y mostrarlos a sus usuarios, emitir sus comprobantes electrónicos ante el SRI, enviar los mensajes que usted ordene, hacer respaldos y dar soporte. Solo seguimos sus instrucciones; si alguna nos parece contraria a la ley, se lo decimos.",
+      "Para qué se tratan: solo para que MicroERP funcione. Esto incluye guardar los datos y mostrarlos a sus usuarios, emitir sus comprobantes electrónicos ante el SRI si contrata ese módulo, enviar los mensajes que usted ordene, hacer respaldos y dar soporte. Solo seguimos sus instrucciones; si alguna nos parece contraria a la ley, se lo decimos.",
       "Confidencialidad: quienes en RysthDesign puedan acceder a los datos están obligados a guardar reserva, incluso después de terminar su relación con nosotros, y solo acceden cuando hace falta (por ejemplo, para resolver un error que usted reportó).",
       "Seguridad: conexión cifrada (HTTPS), una base de datos separada por cliente, contraseñas guardadas cifradas, accesos por rol, respaldos diarios fuera del servidor principal, acceso de administración limitado y actualizaciones de seguridad.",
       "Proveedores: usamos proveedores de servidores y de almacenamiento de respaldos en la nube, a quienes exigimos un nivel de protección equivalente. Si alguno guarda datos fuera del Ecuador, nos aseguramos de que ofrezca garantías adecuadas, conforme a la LOPDP. Le avisamos antes de cambiar de proveedor.",

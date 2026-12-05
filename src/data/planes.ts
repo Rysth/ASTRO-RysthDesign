@@ -41,6 +41,37 @@ export interface Plan {
 
 export const planes: Plan[] = [
   {
+    slug: "microerp",
+    nombre: "MicroERP",
+    categoria: "Pedidos, cobros e inventario",
+    captura: microerpExistencias,
+    capturaAlt: "Existencias de una tienda en MicroERP, con foto, talla y color de cada producto",
+    landing: "/microerp",
+    mensaje: "Hola, vi MicroERP en su web y quiero más información para mi negocio.",
+    setup: 99,
+    mensual: 25,
+    // Quitar al terminar diciembre: el precio de lanzamiento solo es de este mes.
+    nota: "Diciembre: $75 con el primer mes incluido",
+    paraQuien:
+      "Para negocios que venden por Instagram, Facebook, TikTok, WhatsApp o en su local, y envían a domicilio. Anota cada pedido, sabe quién le debe y qué falta entregar, y el stock baja solo al entregar.",
+    incluye: [
+      "Pedidos de redes, WhatsApp y local en un solo lugar",
+      "Enlace del pedido: su cliente ve su saldo y sube el comprobante",
+      "Quién le debe y qué falta cobrar o entregar",
+      "Stock por talla, color o código, con foto",
+      "Compras al proveedor y pagos por abonos",
+      "Hasta 5 usuarios, cada uno con su rol",
+      "Sus productos cargados: hasta 1000 desde la plantilla de Excel",
+      "Capacitación por videollamada y soporte por WhatsApp",
+    ],
+    complementos: [
+      { nombre: "Facturación electrónica SRI (hasta 500 al mes)", precio: "+$6.99/mes · próximamente" },
+      { nombre: "Tienda en línea", precio: "+$9.99/mes · próximamente" },
+      { nombre: "Productos escritos por nosotros, sin plantilla (100 incluidos)", precio: "+$20 por cada 100" },
+      { nombre: "Ajustes a su negocio: campos, reportes o pantallas propias", precio: "se cotiza aparte" },
+    ],
+  },
+  {
     slug: "microtours",
     nombre: "MicroTours",
     categoria: "Sistema de reservas",
@@ -64,35 +95,6 @@ export const planes: Plan[] = [
     complementos: [
       { nombre: "Pago con tarjeta (Payphone)", precio: "+$50 · $10/mes" },
       { nombre: "Facturación electrónica SRI", precio: "desde $15/mes" },
-    ],
-  },
-  {
-    slug: "microerp",
-    nombre: "MicroERP",
-    categoria: "Inventario y ventas",
-    captura: microerpExistencias,
-    capturaAlt: "Existencias de una zapatería en MicroERP, con foto, talla y color de cada producto",
-    landing: "/microerp",
-    mensaje: "Hola, vi MicroERP en su web. ¿Me puede mostrar una demo por Meet para mi tienda?",
-    setup: 300,
-    mensual: 25,
-    nota: "Instalación en 2 pagos de $150",
-    paraQuien:
-      "Para tiendas de zapatos, cosméticos, tecnología o suplementos. Sabe cuánto le queda de cada talla, color o sabor, qué vendió cada vendedora y quién le debe. Un sistema base ya probado que adaptamos a su negocio.",
-    incluye: [
-      "Existencias por talla, color o presentación, con foto",
-      "Compras al proveedor: recibir mercadería y pagos por abonos",
-      "Pedidos, cobros por transferencia y saldos por cliente",
-      "Facturación electrónica SRI: 30 facturas al mes incluidas",
-      "Hasta 5 usuarios. La vendedora vende; compras y stock solo usted",
-      "Primer mes gratis",
-    ],
-    complementos: [
-      { nombre: "Más facturas SRI (hasta 350 al mes)", precio: "+$10/mes" },
-      { nombre: "Facturas SRI ilimitadas", precio: "+$18/mes" },
-      { nombre: "Se lo dejamos listo: cargamos su catálogo con tallas, colores y fotos", precio: "$60–100 una vez" },
-      { nombre: "Usuario adicional (desde el sexto)", precio: "$6.99/mes" },
-      { nombre: "Ajustes a su negocio: campos, reportes o pantallas propias", precio: "se cotiza aparte" },
     ],
   },
 ];

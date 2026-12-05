@@ -3,21 +3,17 @@ import { Image } from "astro:assets";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import Button from "@/components/ui/Button.astro";
 import Chevron from "@/components/ui/Chevron.astro";
-import { waLink } from "@/data/site.ts";
-import { planes } from "@/data/planes.ts";
 import { trabajos } from "@/data/trabajos.ts";
-
-// Sistemas con instalación (los de suscripción no tienen precio de entrada).
-const desde = Math.min(...planes.filter((plan) => plan.setup > 0).map((plan) => plan.setup));
+import capturaPanel from "@/assets/images/trabajos/microerp-panel.png";
 
 const datos = [
-  { valor: "<1s", label: "Tiempo de carga" },
-  { valor: "95+", label: "Lighthouse móvil" },
-  { valor: "100%", label: "Dominio a tu nombre" },
+  { valor: "5", label: "Usuarios incluidos" },
+  { valor: "1000", label: "Productos que cargamos por ti" },
+  { valor: "0", label: "Meses de permanencia" },
 ];
 
-// Solo proyectos con captura y permiso: el primero va grande, el resto debajo.
-const [principal, ...resto] = trabajos.filter(
+// MicroERP va grande; debajo, otros proyectos con captura y permiso.
+const resto = trabajos.filter(
   (trabajo) => trabajo.captura && trabajo.permisoPublicar,
 );
 ---
@@ -30,27 +26,27 @@ const [principal, ...resto] = trabajos.filter(
     class="mx-auto grid max-w-screen-xl items-center gap-12 px-4 pb-16 pt-12 md:px-6 md:pb-24 md:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16"
   >
     <div data-reveal class="flex flex-col items-start gap-6">
-      <Eyebrow text="Web · Guayaquil · Todo Ecuador" />
+      <Eyebrow text="MicroERP · Guayaquil · Todo Ecuador" />
 
       <h1 class="text-display text-white">
-        Tu web lista en días.
-        <span class="text-violeta">Desde ${desde}.</span>
+        ¿Vendes por redes y envías a domicilio?
+        <span class="text-violeta">Tus pedidos en orden.</span>
       </h1>
 
       <p class="text-body max-w-[52ch] text-smoke">
-        Sitios rápidos que aparecen en Google y llevan cada visita directo a
-        tu WhatsApp. Precio cerrado antes de empezar, sin pagos mensuales
-        sorpresa.
+        MicroERP anota cada pedido de Instagram, Facebook, TikTok, WhatsApp o
+        tu local. Sabes quién te debe y qué falta entregar, tu cliente sube su
+        comprobante desde un enlace y el stock baja al entregar.
       </p>
 
       <div class="flex flex-wrap items-center gap-6">
         <Button
-          href={waLink("Hola, vi tu web y quiero cotizar un sitio para mi negocio.")}
+          href="https://demo.rysthdesign.com"
           target="_blank"
           rel="noopener noreferrer"
           variant="primary"
         >
-          Cotizar por WhatsApp
+          Pruébalo gratis en la demo
         </Button>
         <Button href="#precios" variant="secondary">
           Ver precios
@@ -75,7 +71,7 @@ const [principal, ...resto] = trabajos.filter(
     </div>
 
     {
-      principal && (
+      (
         <div id="proyectos" data-reveal class="flex scroll-mt-24 flex-col gap-3">
           <figure class="overflow-hidden rounded-card border border-slate bg-carbon">
             <div class="flex items-center gap-2 border-b border-slate px-4 py-3">
@@ -83,12 +79,12 @@ const [principal, ...resto] = trabajos.filter(
               <span class="h-2 w-2 rounded-full bg-slate" />
               <span class="h-2 w-2 rounded-full bg-slate" />
               <span class="ml-2 truncate font-mono text-eyebrow text-smoke">
-                {principal.nombre.toLowerCase()} · {principal.rubro}
+                microerp · demo con datos de prueba
               </span>
             </div>
             <Image
-              src={principal.captura!}
-              alt={`Captura del proyecto ${principal.nombre}`}
+              src={capturaPanel}
+              alt="Panel de MicroERP: vendido hoy, vendido este mes, lo que te deben y ganancia del mes"
               widths={[640, 960]}
               sizes="(min-width: 1024px) 560px, 100vw"
               loading="eager"

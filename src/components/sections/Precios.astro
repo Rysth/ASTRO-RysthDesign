@@ -70,11 +70,11 @@ import { waLink } from "@/data/site.ts";
                 <p class="mt-2 flex items-baseline gap-2">
                   <span class="font-mono text-eyebrow text-smoke">USD</span>
                   <span class="font-display text-display text-white">{plan.setup}</span>
-                  <span class="font-mono text-eyebrow text-smoke">instalación</span>
+                  <span class="font-mono text-eyebrow text-smoke">{plan.slug === "microerp" ? "implementación" : "instalación"}</span>
                 </p>
                 <p class="font-mono text-small text-white">
                   + ${plan.mensual}/mes
-                  <span class="text-smoke">· hosting y soporte{plan.slug === "microerp" && " · 30 facturas SRI"}</span>
+                  <span class="text-smoke">· hosting y soporte{plan.slug === "microerp" && " · sin permanencia"}</span>
                 </p>
               </>
             ) : (
@@ -117,7 +117,7 @@ import { waLink } from "@/data/site.ts";
             <p class="text-small text-smoke">
               {plan.slug === "microtours"
                 ? "Sin complementos cobras por transferencia y en efectivo."
-                : "Instalación en dos pagos: $150 al empezar y $150 cuando tu sistema está funcionando. Sin permanencia."}
+                : "Implementación remota en un solo pago, con tus productos cargados y capacitación por videollamada. O $250 por un año, con la implementación incluida."}
             </p>
           </div>
 
@@ -127,7 +127,7 @@ import { waLink } from "@/data/site.ts";
             rel="noopener noreferrer"
             class="mt-auto flex items-center justify-between gap-4 rounded-button bg-senal px-6 py-3 font-medium text-ink transition-colors duration-150 ease-out hover:bg-senal-deep"
           >
-            {plan.niveles ? "Empezar mi prueba gratis" : "Pedir una demo"}
+            {plan.niveles ? "Empezar mi prueba gratis" : plan.slug === "microerp" ? "Pedir información" : "Pedir una demo"}
             <Chevron size={10} color="ink" class="rotate-90" />
           </a>
         </div>
