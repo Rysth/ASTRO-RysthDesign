@@ -8,7 +8,7 @@ import SectionHeader from "@/components/ui/SectionHeader.astro";
 import CtaFinal from "@/components/sections/CtaFinal.astro";
 import { waLink } from "@/data/site.ts";
 import { planes, aMedida } from "@/data/planes.ts";
-import capturaExistencias from "@/assets/images/trabajos/microerp-existencias.png";
+import capturaProductos from "@/assets/images/trabajos/microerp-productos.png";
 import capturaPedido from "@/assets/images/trabajos/microerp-pedido.png";
 import capturaPanel from "@/assets/images/trabajos/microerp-panel.png";
 import capturaCelular from "@/assets/images/trabajos/microerp-celular.png";
@@ -236,8 +236,8 @@ const preguntas = [
       <figure data-reveal class="flex flex-col gap-3">
         <div class="overflow-hidden rounded-card border border-slate">
           <Image
-            src={capturaExistencias}
-            alt="Lista de existencias de MicroERP: foto, producto, color, talla, precio y cantidad disponible"
+            src={capturaProductos}
+            alt="Productos de MicroERP en tarjetas: foto, nombre, referencia, categoría, precio, costo y unidades en bodega"
             widths={[640, 960, 1440]}
             sizes="(min-width: 1280px) 1200px, 100vw"
             loading="lazy"
@@ -245,8 +245,8 @@ const preguntas = [
           />
         </div>
         <figcaption class="text-small text-smoke">
-          Existencias: cada talla y color en su fila, con foto. Ordena por lo que más
-          tiene o filtra lo agotado.
+          Productos: cada uno con su foto, referencia, precio, costo y cuántos le
+          quedan en bodega. Lo ve en lista o en tarjetas.
         </figcaption>
       </figure>
 
@@ -254,7 +254,7 @@ const preguntas = [
         <div class="overflow-hidden rounded-card border border-slate">
           <Image
             src={capturaPedido}
-            alt="Pedido en MicroERP con el producto, el pago registrado, el comprobante de transferencia del cliente y el margen"
+            alt="Pedido en MicroERP con dos productos, un abono en efectivo, el saldo por cobrar y la ganancia"
             widths={[640, 960, 1440]}
             sizes="(min-width: 1024px) 720px, 100vw"
             loading="lazy"
@@ -266,9 +266,10 @@ const preguntas = [
           <ul class="flex flex-col gap-3">
             {
               [
-                "El cliente subió la foto de su transferencia desde el enlace que usted le compartió por WhatsApp",
-                "La vendedora registró el pago y la tarea de verificar se cerró sola",
-                "Abajo ve cuánto ganó en esa venta",
+                "Agrega productos por nombre, referencia o código de barras, y ve cuántos quedan",
+                "El cliente abonó en efectivo: ve lo cobrado y lo que falta cobrar",
+                "Entrega todo o una parte; el stock baja al entregar",
+                "A la derecha ve cuánto ganó en esa venta",
               ].map((item) => (
                 <li class="flex items-start gap-2 text-small text-white">
                   <Chevron size={12} color="senal" class="mt-1" />

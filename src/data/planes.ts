@@ -1,6 +1,6 @@
 import type { ImageMetadata } from "astro";
 import microtours from "@/assets/images/trabajos/microtours.webp";
-import microerpExistencias from "@/assets/images/trabajos/microerp-existencias.png";
+import microerpProductos from "@/assets/images/trabajos/microerp-productos.png";
 
 export interface Complemento {
   nombre: string;
@@ -20,6 +20,8 @@ export interface Plan {
   nombre: string;
   categoria: string;
   captura?: ImageMetadata;
+  // Oculto: no se muestra en la web (precios, schema), pero se conserva.
+  oculto?: boolean;
   capturaAlt: string;
   // Página propia con el detalle del sistema (landing).
   landing?: string;
@@ -39,13 +41,13 @@ export interface Plan {
   complementos: Complemento[];
 }
 
-export const planes: Plan[] = [
+const todos: Plan[] = [
   {
     slug: "microerp",
     nombre: "MicroERP",
     categoria: "Pedidos, cobros e inventario",
-    captura: microerpExistencias,
-    capturaAlt: "Existencias de una tienda en MicroERP, con foto, talla y color de cada producto",
+    captura: microerpProductos,
+    capturaAlt: "Productos de una tienda de prueba en MicroERP, con foto, referencia, precio, costo y unidades en bodega",
     landing: "/microerp",
     mensaje: "Hola, vi MicroERP en su web y quiero más información para mi negocio.",
     setup: 99,
@@ -74,6 +76,8 @@ export const planes: Plan[] = [
   {
     slug: "microtours",
     nombre: "MicroTours",
+    // Oculto desde el 5 dic 2026: por ahora solo se vende MicroERP.
+    oculto: true,
     categoria: "Sistema de reservas",
     captura: microtours,
     capturaAlt: "Web de reservas de MicroTours para una agencia de tours",
@@ -98,6 +102,9 @@ export const planes: Plan[] = [
     ],
   },
 ];
+
+// Lo que se muestra en la web.
+export const planes: Plan[] = todos.filter((plan) => !plan.oculto);
 
 export const aMedida = {
   nombre: "Sistema Web a Medida",
