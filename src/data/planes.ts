@@ -53,7 +53,7 @@ export const planes: Plan[] = [
     // Quitar al terminar diciembre: el precio de lanzamiento solo es de este mes.
     nota: "Diciembre: $75 con el primer mes incluido",
     paraQuien:
-      "Para negocios que venden por Instagram, Facebook, TikTok, WhatsApp o en su local, y envían a domicilio. Anota cada pedido, sabe quién le debe y qué falta entregar, y el stock baja solo al entregar.",
+      "Para negocios que venden por Instagram, Facebook, TikTok, WhatsApp o en su local, y envían a domicilio. Registra cada pedido, sabe quién le debe y qué falta entregar, y el stock baja solo al entregar.",
     incluye: [
       "Pedidos de redes, WhatsApp y local en un solo lugar",
       "Enlace del pedido: su cliente ve su saldo y sube el comprobante",
@@ -62,7 +62,7 @@ export const planes: Plan[] = [
       "Compras al proveedor y pagos por abonos",
       "Hasta 5 usuarios, cada uno con su rol",
       "Sus productos cargados: hasta 1000 desde la plantilla de Excel",
-      "Capacitación por videollamada y soporte por WhatsApp",
+      "Le enseñamos a usarlo y soporte si algo falla",
     ],
     complementos: [
       { nombre: "Facturación electrónica SRI (hasta 500 al mes)", precio: "+$6.99/mes · próximamente" },
