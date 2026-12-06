@@ -21,30 +21,57 @@ interface Props {
   description?: string;
   canonical?: string;
   noindex?: boolean;
-  /** Imagen para compartir (ruta absoluta del sitio, p. ej. /og/firma.png). */
+  /** Imagen para compartir (ruta absoluta del sitio, p. ej. /og/firma.png). 1200×630. */
   image?: string;
+  /** "article" en las guías: Open Graph con sus fechas. */
+  type?: "website" | "article";
+  /** Fechas de una guía (AAAA-MM-DD). */
+  published?: string;
+  modified?: string;
 }
 
-const { title, description, canonical, noindex = false, image } = Astro.props;
-const imageURL = image ? new URL(image, Astro.site).toString() : undefined;
+const {
+  title,
+  description,
+  canonical,
+  noindex = false,
+  image = "/og/rysthdesign.png",
+  type = "website",
+  published,
+  modified,
+} = Astro.props;
+const imageURL = new URL(image, Astro.site).toString();
 const canonicalURL =
   canonical || new URL(Astro.url.pathname, Astro.site).toString();
 
+// Quién es RysthDesign, igual en todas las páginas: Google y los buscadores
+// con IA lo usan para reconocer el negocio y citarlo.
 const schema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": "https://rysthdesign.com/#negocio",
   name: "RysthDesign",
-  image: "https://rysthdesign.com/favicon.png",
+  description:
+    "RysthDesign, de Guayaquil (Ecuador), hace MicroERP, un sistema de pedidos, cobros e inventario para negocios que venden por redes sociales, WhatsApp o en su local; vende firma electrónica en archivo .p12 para todo Ecuador y desarrolla sistemas web a medida.",
+  image: "https://rysthdesign.com/og/rysthdesign.png",
+  logo: "https://rysthdesign.com/favicon.png",
   url: "https://rysthdesign.com/",
+  knowsAbout: [
+    "Sistema de inventario",
+    "Control de pedidos",
+    "Firma electrónica en Ecuador",
+    "Facturación electrónica SRI",
+    "Desarrollo web",
+  ],
   telephone: `+${WHATSAPP_NUMBER}`,
   address: {
     "@type": "PostalAddress",
     ...ADDRESS,
   },
-  areaServed: {
-    "@type": "City",
-    name: CITY,
-  },
+  areaServed: [
+    { "@type": "City", name: CITY },
+    { "@type": "Country", name: "Ecuador" },
+  ],
   sameAs: [
     SOCIAL_LINKS.instagram,
     SOCIAL_LINKS.facebook,
@@ -75,6 +102,16 @@ const schema = {
           }),
     })),
   },
+};
+
+const sitio = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://rysthdesign.com/#sitio",
+  name: "RysthDesign",
+  url: "https://rysthdesign.com/",
+  inLanguage: "es-EC",
+  publisher: { "@id": "https://rysthdesign.com/#negocio" },
 };
 ---
 
@@ -107,11 +144,15 @@ const schema = {
     <title>{title}</title>
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:locale" content="es_EC" />
     <meta property="og:site_name" content="RysthDesign" />
-    {imageURL && <meta property="og:image" content={imageURL} />}
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:title" content={title} />
     <meta
       property="og:description"
@@ -122,7 +163,7 @@ const schema = {
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content={canonicalURL} />
-    {imageURL && <meta property="twitter:image" content={imageURL} />}
+    <meta property="twitter:image" content={imageURL} />
     <meta property="twitter:title" content={title} />
     <meta
       property="twitter:description"
@@ -131,6 +172,7 @@ const schema = {
     />
 
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(sitio)} />
     <slot name="head" />
   </head>
   <body>

@@ -6,6 +6,7 @@ import Button from "@/components/ui/Button.astro";
 import Chevron from "@/components/ui/Chevron.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 import CtaFinal from "@/components/sections/CtaFinal.astro";
+import GuiasRelacionadas from "@/components/sections/GuiasRelacionadas.astro";
 import { waLink } from "@/data/site.ts";
 import { planes, aMedida } from "@/data/planes.ts";
 import capturaProductos from "@/assets/images/trabajos/microerp-productos.png";
@@ -141,12 +142,57 @@ const preguntas = [
       "No hay permanencia: avisa antes de su próximo pago y deja de pagar. Le entregamos sus productos, clientes y ventas en Excel.",
   },
 ];
+
+const urlMicroerp = new URL("/microerp/", Astro.site).toString();
+// Qué es MicroERP, para Google y para los buscadores con IA.
+const schemaSoftware = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": `${urlMicroerp}#software`,
+  name: "MicroERP",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web (computadora y celular)",
+  url: urlMicroerp,
+  image: new URL("/og/microerp.png", Astro.site).toString(),
+  inLanguage: "es-EC",
+  description:
+    "Sistema web de pedidos, cobros e inventario para negocios de Ecuador que venden por redes sociales, WhatsApp o en su local: registra pedidos, envía al cliente un enlace para pagar y subir su comprobante, muestra quién debe y baja el stock al entregar.",
+  featureList: [
+    "Pedidos con número y enlace para el cliente",
+    "Cobros por transferencia con comprobante",
+    "Abonos y saldos por cobrar",
+    "Inventario por talla, color o código",
+    "Hasta 5 usuarios con permisos",
+  ],
+  offers: {
+    "@type": "Offer",
+    price: "25.00",
+    priceCurrency: "USD",
+    priceSpecification: { "@type": "UnitPriceSpecification", price: "25.00", priceCurrency: "USD", unitCode: "MON" },
+  },
+  provider: { "@id": "https://rysthdesign.com/#negocio" },
+};
+
+const schemaPreguntas = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: preguntas.map((p) => ({
+    "@type": "Question",
+    name: p.pregunta,
+    acceptedAnswer: { "@type": "Answer", text: p.respuesta },
+  })),
+};
 ---
 
 <Layout
   title="MicroERP: pedidos, cobros e inventario para su negocio | RysthDesign"
   description="Sistema para negocios que venden por redes sociales, WhatsApp o en su local en Ecuador: pedidos, cobros por transferencia con comprobante, quién le debe y stock por talla, color o código. Pruebe la demo gratis."
+  image="/og/microerp.png"
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaSoftware)} />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaPreguntas)} />
+  </Fragment>
   <!-- Hero -->
   <section class="hero border-b border-slate">
     <div
@@ -154,7 +200,7 @@ const preguntas = [
     >
       <div data-reveal class="flex flex-col items-start gap-6">
         <Eyebrow text="MicroERP · Para quien vende por redes y en local" />
-        <h1 class="text-display text-white">Sus pedidos, cobros y stock en orden.</h1>
+        <h1 class="text-display text-white">Pedidos, cobros e inventario en un solo sistema.</h1>
         <p class="text-body max-w-[50ch] text-smoke">
           ¿Vende por Instagram, Facebook, TikTok, WhatsApp o en su local?
           Registra cada pedido en MicroERP en segundos: le dice quién le debe y
@@ -501,6 +547,8 @@ const preguntas = [
       }
     </div>
   </section>
+
+  <GuiasRelacionadas categoria="microerp" titulo="Guías que le pueden servir" />
 
   <CtaFinal
     titulo="Pruebe la demo hoy y escríbame si le sirve."

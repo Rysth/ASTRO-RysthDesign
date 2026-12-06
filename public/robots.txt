@@ -1,21 +1,40 @@
+# rysthdesign.com: todo el sitio es público.
 User-agent: *
 Allow: /
-Disallow: /api/
-Disallow: /admin/
 
-# Sitemaps
-Sitemap: https://rysthdesign.com/sitemap-index.xml
-
-# Rastreo optimizado
-Crawl-delay: 1
-
-# Google Bots
-User-agent: Googlebot
+# Buscadores con IA (ChatGPT, Claude, Perplexity, Gemini, Copilot, Apple):
+# pueden leer y citar el sitio.
+User-agent: GPTBot
 Allow: /
 
-User-agent: Googlebot-Image
+User-agent: OAI-SearchBot
 Allow: /
 
-# Bing
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 User-agent: Bingbot
 Allow: /
+
+Sitemap: https://rysthdesign.com/sitemap-index.xml

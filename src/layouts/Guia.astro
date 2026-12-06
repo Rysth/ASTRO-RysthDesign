@@ -1,0 +1,304 @@
+---
+// Plantilla de las guías (src/pages/guias/*.md). Cada guía empieza con una
+// respuesta corta ("En pocas palabras") y termina con preguntas frecuentes:
+// es lo que Google muestra en sus fragmentos y lo que citan los buscadores
+// con IA. Los datos estructurados (Article, FAQPage, BreadcrumbList) salen del
+// frontmatter.
+import Layout from "@/layouts/Layout.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Button from "@/components/ui/Button.astro";
+import Chevron from "@/components/ui/Chevron.astro";
+import { waLink } from "@/data/site.ts";
+import { desdeFirma, precio, mensajeFirma } from "@/data/firmas.ts";
+import { categorias, guias, urlGuia, type CategoriaGuia } from "@/lib/guias.ts";
+
+interface Pregunta {
+  pregunta: string;
+  respuesta: string;
+}
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    h1: string;
+    resumen: string;
+    categoria: CategoriaGuia;
+    publicado: string;
+    actualizado: string;
+    preguntas?: Pregunta[];
+  };
+  url?: string;
+  headings?: { depth: number; slug: string; text: string }[];
+}
+
+const { frontmatter: guia, headings = [] } = Astro.props;
+const slug = Astro.url.pathname.replace(/^\/guias\//, "").replace(/\/$/, "");
+const url = new URL(urlGuia(slug), Astro.site).toString();
+const imagen = `/og/guias/${slug}.png`;
+const categoria = categorias[guia.categoria];
+const preguntas = guia.preguntas ?? [];
+const indice = headings.filter((heading) => heading.depth === 2);
+
+const fecha = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" });
+
+// Primero las de su mismo tema, luego las otras.
+const relacionadas = guias
+  .filter((otra) => otra.slug !== slug)
+  .sort((a, b) => Number(b.categoria === guia.categoria) - Number(a.categoria === guia.categoria))
+  .slice(0, 3);
+
+const schemaArticulo = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${url}#articulo`,
+  headline: guia.h1,
+  description: guia.description,
+  image: new URL(imagen, Astro.site).toString(),
+  datePublished: guia.publicado,
+  dateModified: guia.actualizado,
+  inLanguage: "es-EC",
+  mainEntityOfPage: url,
+  author: { "@id": "https://rysthdesign.com/#negocio" },
+  publisher: { "@id": "https://rysthdesign.com/#negocio" },
+  about: categoria.nombre,
+};
+
+const schemaPreguntas = preguntas.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: preguntas.map((p) => ({
+        "@type": "Question",
+        name: p.pregunta,
+        acceptedAnswer: { "@type": "Answer", text: p.respuesta },
+      })),
+    }
+  : null;
+
+const schemaMigas = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: new URL("/", Astro.site).toString() },
+    { "@type": "ListItem", position: 2, name: "Guías", item: new URL("/guias/", Astro.site).toString() },
+    { "@type": "ListItem", position: 3, name: guia.h1, item: url },
+  ],
+};
+---
+
+<Layout
+  title={guia.title}
+  description={guia.description}
+  image={imagen}
+  type="article"
+  published={guia.publicado}
+  modified={guia.actualizado}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaArticulo)} />
+    {schemaPreguntas && <script type="application/ld+json" set:html={JSON.stringify(schemaPreguntas)} />}
+    <script type="application/ld+json" set:html={JSON.stringify(schemaMigas)} />
+  </Fragment>
+
+  <article class="mx-auto max-w-screen-md px-4 pb-8 pt-12 md:px-6 md:pt-16">
+    <nav aria-label="Migas de pan" class="font-mono text-small text-smoke">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href="/" class="hover:text-white">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/guias/" class="hover:text-white">Guías</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={categoria.pagina} class="hover:text-white">{categoria.etiqueta}</a></li>
+      </ol>
+    </nav>
+
+    <header class="mt-6 flex flex-col gap-4">
+      <Eyebrow text={categoria.etiqueta} color="violeta" />
+      <h1 class="text-h2 text-white">{guia.h1}</h1>
+      <p class="font-mono text-small text-smoke">
+        Por RysthDesign · Actualizado el <time datetime={guia.actualizado}>{fecha(guia.actualizado)}</time>
+      </p>
+    </header>
+
+    <aside class="mt-8 rounded-card border border-violeta/40 bg-carbon p-6" aria-label="En pocas palabras">
+      <p class="font-mono text-eyebrow uppercase text-violeta">En pocas palabras</p>
+      <p class="mt-3 text-body text-white">{guia.resumen}</p>
+    </aside>
+
+    {
+      indice.length > 2 && (
+        <nav aria-label="En esta guía" class="mt-8 border-l-2 border-slate pl-6">
+          <p class="font-mono text-eyebrow uppercase text-smoke">En esta guía</p>
+          <ol class="mt-3 flex flex-col gap-2 text-small">
+            {indice.map((heading) => (
+              <li>
+                <a href={`#${heading.slug}`} class="text-smoke hover:text-white">
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <div class="guia mt-12">
+      <slot />
+    </div>
+
+    <!-- Lo que ofrecemos sobre el tema de la guía. -->
+    {
+      guia.categoria === "firma" ? (
+        <section class="mt-12 flex flex-col gap-4 rounded-card border border-slate bg-carbon p-6 md:p-8">
+          <p class="font-mono text-eyebrow uppercase text-violeta">Firma electrónica con RysthDesign</p>
+          <h2 class="text-h3 text-white">Saca tu firma desde tu celular, desde {precio(desdeFirma)}</h2>
+          <p class="text-body text-smoke">
+            Archivo .p12 para facturar en el SRI y firmar documentos. Validas tu identidad con la cámara del celular, sin ir a
+            una oficina, desde cualquier ciudad de Ecuador.
+          </p>
+          <div class="flex flex-wrap items-center gap-6">
+            <Button href={waLink(mensajeFirma)} target="_blank" rel="noopener noreferrer" variant="primary">
+              Pedir mi firma por WhatsApp
+            </Button>
+            <Button href="/firma-electronica/" variant="secondary">
+              Ver precios
+              <Chevron size={10} class="rotate-90" />
+            </Button>
+          </div>
+        </section>
+      ) : (
+        <section class="mt-12 flex flex-col gap-4 rounded-card border border-slate bg-carbon p-6 md:p-8">
+          <p class="font-mono text-eyebrow uppercase text-violeta">MicroERP</p>
+          <h2 class="text-h3 text-white">Tus pedidos, cobros y stock en un solo lugar</h2>
+          <p class="text-body text-smoke">
+            MicroERP es el sistema que hicimos para negocios que venden por redes, WhatsApp o en su local. Pruébalo con una
+            tienda de ejemplo: entras sin registrarte y un recorrido corto te muestra cómo funciona.
+          </p>
+          <div class="flex flex-wrap items-center gap-6">
+            <Button href="https://demo.rysthdesign.com" target="_blank" rel="noopener noreferrer" variant="primary">
+              Probar la demo gratis
+            </Button>
+            <Button href="/microerp/" variant="secondary">
+              Conocer MicroERP
+              <Chevron size={10} class="rotate-90" />
+            </Button>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      preguntas.length > 0 && (
+        <section class="mt-12" aria-labelledby="preguntas">
+          <h2 id="preguntas" class="text-h3 text-white">Preguntas frecuentes</h2>
+          <div class="mt-4 divide-y divide-slate border-y border-slate">
+            {preguntas.map((p) => (
+              <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-body font-medium text-white">
+                  {p.pregunta}
+                  <Chevron size={10} class="shrink-0 rotate-180 transition-transform group-open:rotate-0" />
+                </summary>
+                <p class="mt-3 text-body text-smoke">{p.respuesta}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </article>
+
+  <section class="mx-auto max-w-screen-md px-4 pb-16 md:px-6 md:pb-24" aria-labelledby="relacionadas">
+    <h2 id="relacionadas" class="text-h3 text-white">Sigue leyendo</h2>
+    <ul class="mt-4 grid gap-4 sm:grid-cols-3">
+      {
+        relacionadas.map((otra) => (
+          <li>
+            <a
+              href={urlGuia(otra.slug)}
+              class="flex h-full flex-col gap-2 rounded-card border border-slate p-6 transition-colors duration-150 ease-out hover:border-violeta"
+            >
+              <span class="font-mono text-eyebrow uppercase text-smoke">{categorias[otra.categoria].etiqueta}</span>
+              <span class="text-small font-medium text-white">{otra.titulo}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>
+
+<style is:global>
+  .guia {
+    color: var(--smoke);
+    font-size: var(--fs-body);
+    line-height: 1.75;
+  }
+  .guia > * + * {
+    margin-top: 1.1em;
+  }
+  .guia h2 {
+    margin-top: 2.2em;
+    color: var(--white);
+    font-size: var(--fs-h3);
+    line-height: 1.3;
+    scroll-margin-top: 5rem;
+  }
+  .guia h3 {
+    margin-top: 1.8em;
+    color: var(--white);
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+  .guia strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+  .guia a {
+    color: var(--violeta);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .guia a:hover {
+    color: var(--white);
+  }
+  .guia ul,
+  .guia ol {
+    padding-left: 1.4em;
+  }
+  .guia ul {
+    list-style: disc;
+  }
+  .guia ol {
+    list-style: decimal;
+  }
+  .guia li + li {
+    margin-top: 0.4em;
+  }
+  .guia li::marker {
+    color: var(--violeta);
+  }
+  .guia blockquote {
+    border-left: 3px solid var(--violeta);
+    padding: 0.25em 0 0.25em 1em;
+    color: var(--white);
+  }
+  .guia table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-small);
+    display: block;
+    overflow-x: auto;
+  }
+  .guia th,
+  .guia td {
+    border-bottom: 1px solid var(--slate);
+    padding: 0.6em 0.8em 0.6em 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  .guia th {
+    color: var(--white);
+    font-weight: 600;
+  }
+</style>
