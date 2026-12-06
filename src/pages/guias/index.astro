@@ -1,0 +1,78 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import { categorias, guias, urlGuia, type CategoriaGuia } from "@/lib/guias.ts";
+
+const url = new URL("/guias/", Astro.site).toString();
+const orden: CategoriaGuia[] = ["microerp", "firma"];
+
+const schemaLista = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Guías de RysthDesign",
+  url,
+  inLanguage: "es-EC",
+  publisher: { "@id": "https://rysthdesign.com/#negocio" },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: guias.map((guia, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: guia.titulo,
+      url: new URL(urlGuia(guia.slug), Astro.site).toString(),
+    })),
+  },
+};
+---
+
+<Layout
+  title="Guías para emprendedores en Ecuador: inventario, pedidos y firma electrónica | RysthDesign"
+  description="Guías prácticas para negocios en Ecuador: cómo llevar el inventario, controlar los pedidos de WhatsApp e Instagram, cobrar por transferencia y sacar tu firma electrónica para facturar en el SRI."
+  image="/og/guias.png"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaLista)} />
+  </Fragment>
+
+  <section class="mx-auto max-w-screen-xl px-4 pb-8 pt-12 md:px-6 md:pt-16">
+    <div class="flex max-w-3xl flex-col gap-4">
+      <Eyebrow text="Guías" />
+      <h1 class="text-display text-white">Guías para vender más ordenado</h1>
+      <p class="text-body max-w-[60ch] text-smoke">
+        Respuestas claras para negocios en Ecuador: cómo llevar tu inventario, controlar los pedidos que te llegan por
+        redes, no perder los comprobantes de tus clientes y sacar tu firma electrónica para facturar.
+      </p>
+    </div>
+  </section>
+
+  {
+    orden.map((clave) => (
+      <section class="mx-auto max-w-screen-xl px-4 py-8 md:px-6" aria-labelledby={`cat-${clave}`}>
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-slate pb-4">
+          <h2 id={`cat-${clave}`} class="text-h3 text-white">
+            {categorias[clave].nombre}
+          </h2>
+          <a href={categorias[clave].pagina} class="font-mono text-small text-violeta hover:text-white">
+            {clave === "firma" ? "Ver precios de la firma" : "Conocer MicroERP"} →
+          </a>
+        </div>
+        <ul class="mt-6 grid gap-4 md:grid-cols-2">
+          {guias
+            .filter((guia) => guia.categoria === clave)
+            .map((guia) => (
+              <li>
+                <a
+                  href={urlGuia(guia.slug)}
+                  class="flex h-full flex-col gap-2 rounded-card border border-slate p-6 transition-colors duration-150 ease-out hover:border-violeta"
+                >
+                  <span class="text-body font-medium text-white">{guia.titulo}</span>
+                  <span class="text-small text-smoke">{guia.descripcion}</span>
+                </a>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))
+  }
+  <div class="pb-16 md:pb-24"></div>
+</Layout>

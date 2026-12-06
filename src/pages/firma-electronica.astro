@@ -5,6 +5,7 @@ import Button from "@/components/ui/Button.astro";
 import Chevron from "@/components/ui/Chevron.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 import CtaFinal from "@/components/sections/CtaFinal.astro";
+import GuiasRelacionadas from "@/components/sections/GuiasRelacionadas.astro";
 import { waLink } from "@/data/site.ts";
 import { vigencias, desdeFirma, precio, mensajeFirma } from "@/data/firmas.ts";
 
@@ -79,7 +80,7 @@ const schemaServicio = {
   description:
     "Firma electrónica para persona natural en Ecuador, con validación de identidad por biometría desde el celular. Sirve para la facturación electrónica del SRI y para firmar documentos.",
   url,
-  image: new URL("/og/firma-electronica.png", Astro.site).toString(),
+  image: new URL("/og/firma-electronica-1200.png", Astro.site).toString(),
   areaServed: { "@type": "Country", name: "Ecuador" },
   provider: {
     "@type": "ProfessionalService",
@@ -119,7 +120,7 @@ const schemaMigas = {
 <Layout
   title={`Firma electrónica en Ecuador desde ${precio(desdeFirma)}, desde tu celular | RysthDesign`}
   description={`Saca tu firma electrónica (.p12) en línea, sin ir a una oficina: validas tu identidad con la cámara del celular. Para facturar en el SRI y firmar documentos. 1 año ${precio(18.5)}. Todo Ecuador.`}
-  image="/og/firma-electronica.png"
+  image="/og/firma-electronica-1200.png"
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(schemaServicio)} />
@@ -347,6 +348,8 @@ const schemaMigas = {
       }
     </div>
   </section>
+
+  <GuiasRelacionadas categoria="firma" />
 
   <CtaFinal titulo="¿La sacamos hoy? Escríbeme y te ayudo paso a paso." mensaje={mensajeFirma} />
 </Layout>
