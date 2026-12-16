@@ -8,7 +8,7 @@ import SectionHeader from "@/components/ui/SectionHeader.astro";
 import CtaFinal from "@/components/sections/CtaFinal.astro";
 import GuiasRelacionadas from "@/components/sections/GuiasRelacionadas.astro";
 import { waLink } from "@/data/site.ts";
-import { planes, aMedida } from "@/data/planes.ts";
+import { planes, aMedida, precio } from "@/data/planes.ts";
 import capturaProductos from "@/assets/images/trabajos/microerp-productos.png";
 import capturaPedido from "@/assets/images/trabajos/microerp-pedido.png";
 import capturaPanel from "@/assets/images/trabajos/microerp-panel.png";
@@ -134,7 +134,7 @@ const preguntas = [
   {
     pregunta: "¿Cómo se paga?",
     respuesta:
-      "La implementación se paga completa, en un solo pago por transferencia, al empezar. En diciembre cuesta $75 e incluye el primer mes: la mensualidad de $25 empieza el segundo mes. Desde enero, la implementación cuesta $99. También puede pagar $250 por un año completo, con la implementación incluida.",
+      `La implementación se paga completa, en un solo pago por transferencia, al empezar. En diciembre cuesta $75 e incluye el primer mes: la mensualidad de ${precio(plan.mensual)} empieza el segundo mes. Desde enero, la implementación cuesta ${precio(plan.setup)}. También puede pagar ${precio(plan.anual!)} por un año completo, con la implementación incluida.`,
   },
   {
     pregunta: "¿Qué pasa si un día ya no lo quiero?",
@@ -166,9 +166,9 @@ const schemaSoftware = {
   ],
   offers: {
     "@type": "Offer",
-    price: "25.00",
+    price: plan.mensual.toFixed(2),
     priceCurrency: "USD",
-    priceSpecification: { "@type": "UnitPriceSpecification", price: "25.00", priceCurrency: "USD", unitCode: "MON" },
+    priceSpecification: { "@type": "UnitPriceSpecification", price: plan.mensual.toFixed(2), priceCurrency: "USD", unitCode: "MON" },
   },
   provider: { "@id": "https://rysthdesign.com/#negocio" },
 };
@@ -495,7 +495,7 @@ const schemaPreguntas = {
           <span class="font-medium">Lanzamiento de diciembre:</span> implementación de $75 con el primer mes incluido.
         </p>
         <p class="border-b border-slate p-6 text-small text-smoke">
-          O <span class="text-white">$250 por un año</span>: 12 meses por el precio de 10, con la implementación incluida. Precios finales, sin IVA.
+          O <span class="text-white">{precio(plan.anual!)} por un año</span>: 12 meses por el precio de 10, con la implementación incluida. Precios finales, sin IVA.
         </p>
         <ul class="grid gap-3 p-6 sm:grid-cols-2">
           {

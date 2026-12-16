@@ -31,6 +31,8 @@ export interface Plan {
   setup: number;
   // Mensualidad más baja (en suscripción, la del primer nivel).
   mensual: number;
+  // Pago por un año completo (12 meses por el precio de 10), con la implementación incluida.
+  anual?: number;
   // Días de prueba gratis (solo suscripción).
   prueba?: number;
   niveles?: Nivel[];
@@ -51,7 +53,8 @@ const todos: Plan[] = [
     landing: "/microerp",
     mensaje: "Hola, vi MicroERP en su web y quiero más información para mi negocio.",
     setup: 99,
-    mensual: 25,
+    mensual: 14.99,
+    anual: 149.9,
     // Quitar al terminar diciembre: el precio de lanzamiento solo es de este mes.
     nota: "Diciembre: $75 con el primer mes incluido",
     paraQuien:
@@ -102,6 +105,9 @@ const todos: Plan[] = [
     ],
   },
 ];
+
+// $14.99, $149.90 o $99: con centavos solo si los tiene.
+export const precio = (valor: number) => `$${Number.isInteger(valor) ? valor : valor.toFixed(2)}`;
 
 // Lo que se muestra en la web.
 export const planes: Plan[] = todos.filter((plan) => !plan.oculto);
