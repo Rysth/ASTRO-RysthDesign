@@ -1,0 +1,390 @@
+---
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Button from "@/components/ui/Button.astro";
+import Chevron from "@/components/ui/Chevron.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import CtaFinal from "@/components/sections/CtaFinal.astro";
+import { waLink } from "@/data/site.ts";
+import { planes, aMedida, precio } from "@/data/planes.ts";
+import capturaPanel from "@/assets/images/trabajos/microtours-panel.png";
+import capturaReserva from "@/assets/images/trabajos/microtours-reserva.png";
+import capturaCelular from "@/assets/images/trabajos/microtours-celular.png";
+import capturaLista from "@/assets/images/trabajos/microtours-lista.png";
+
+const plan = planes.find((p) => p.slug === "microtours")!;
+const contacto = waLink(plan.mensaje);
+
+// Una salida de ejemplo: cada asiento es un cupo; tocar uno lo vende.
+const capacidad = 20;
+const vendidos = 14;
+
+const dia = [
+  { titulo: "Crea el tour", detalle: "Una sola vez: nombre, foto, qué incluye y el precio de adulto y de niño." },
+  { titulo: "Programa la salida", detalle: "Fecha, hora, cupos, bus y puntos de encuentro. No se vende un cupo de más." },
+  { titulo: "Reserva con abono", detalle: "Una familia de 7 es una sola reserva: quién responde, adultos, niños y lo que abonó." },
+  { titulo: "Envía el enlace", detalle: "Por WhatsApp, con un toque. Su cliente ve su viaje, sus cuentas y sube el comprobante." },
+  { titulo: "Sale con la lista", detalle: "Su guía ve a sus pasajeros por punto de encuentro y marca a quien sube al bus." },
+];
+
+const roles = [
+  {
+    quien: "Usted, el administrador",
+    puede: [
+      "Crea tours, precios y salidas",
+      "Ve lo cobrado, lo que le deben y los cupos",
+      "Valida los comprobantes de sus clientes",
+      "Crea los usuarios de su equipo",
+    ],
+  },
+  {
+    quien: "Su vendedor",
+    puede: [
+      "Registra reservas y abonos",
+      "Envía el enlace por WhatsApp",
+      "Ve los cupos libres de cada salida",
+      "No cambia precios ni tours",
+    ],
+  },
+  {
+    quien: "Su guía",
+    puede: [
+      "Ve solo sus salidas",
+      "Lista de pasajeros por punto de encuentro",
+      "Marca con un toque a quien sube",
+      "Ve quién todavía debe",
+    ],
+  },
+];
+
+const preguntas = [
+  {
+    pregunta: "¿Cómo lo pruebo?",
+    respuesta:
+      "Escríbanos por WhatsApp el nombre de su agencia y su correo. Le creamos su cuenta el mismo día y la usa gratis 14 días con sus propias salidas. Al entrar, una guía paso a paso le muestra por dónde empezar.",
+  },
+  {
+    pregunta: "¿Tengo que instalar algo?",
+    respuesta: "No. MicroTours se abre en el navegador de su computadora o celular, desde donde esté.",
+  },
+  {
+    pregunta: "¿Cuánto cuesta después de la prueba?",
+    respuesta: `${precio(plan.mensual)} al mes más IVA, con 5 usuarios incluidos. Cada usuario extra cuesta $2.99 al mes. No hay costo de instalación ni permanencia.`,
+  },
+  {
+    pregunta: "¿Mis clientes tienen que crear una cuenta?",
+    respuesta:
+      "No. Reciben un enlace por WhatsApp donde ven su viaje, el punto y la hora de recogida, su saldo y sus cuentas para transferir, y suben su comprobante.",
+  },
+  {
+    pregunta: "¿MicroTours les escribe solo a mis clientes?",
+    respuesta: "No. Usted envía el enlace con un toque desde su WhatsApp. MicroTours no le escribe a nadie por su cuenta.",
+  },
+  {
+    pregunta: "¿Quién ve la información de mi agencia?",
+    respuesta:
+      "Solo su agencia. Cada agencia tiene su propia cuenta, con su logo, y sus clientes, reservas y pagos no los ve ninguna otra. Si un día se va, le entregamos su información.",
+  },
+  {
+    pregunta: "¿Emite facturas electrónicas?",
+    respuesta:
+      "Todavía no. El comprobante de reserva que comparte es de uso interno, no es factura.",
+  },
+  {
+    pregunta: "¿Lo pueden adaptar a mi agencia?",
+    respuesta:
+      "Sí. Si necesita un reporte, un campo o una pantalla propia, lo cotizamos aparte y lo agregamos.",
+  },
+];
+
+const urlPagina = new URL("/microtours/", Astro.site).toString();
+const schemaSoftware = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": `${urlPagina}#software`,
+  name: "MicroTours",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web (computadora y celular)",
+  url: urlPagina,
+  inLanguage: "es-EC",
+  description:
+    "Sistema web para agencias de Ecuador que venden full days y tours en grupo: cupos por salida sin sobreventa, reservas con abonos y saldo, enlace para que el cliente suba su comprobante y lista de pasajeros para el guía.",
+  offers: {
+    "@type": "Offer",
+    price: plan.mensual.toFixed(2),
+    priceCurrency: "USD",
+    priceSpecification: { "@type": "UnitPriceSpecification", price: plan.mensual.toFixed(2), priceCurrency: "USD", unitCode: "MON", valueAddedTaxIncluded: false },
+  },
+  provider: { "@id": "https://rysthdesign.com/#negocio" },
+};
+const schemaPreguntas = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: preguntas.map((p) => ({ "@type": "Question", name: p.pregunta, acceptedAnswer: { "@type": "Answer", text: p.respuesta } })),
+};
+---
+
+<Layout
+  title="MicroTours: cupos, reservas y abonos para agencias de tours | RysthDesign"
+  description="Sistema para agencias de Ecuador que venden full days y tours en grupo: cupos de cada salida, reservas con abonos, enlace para que el cliente suba su comprobante y lista de pasajeros del guía. 14 días gratis."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaSoftware)} />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaPreguntas)} />
+  </Fragment>
+
+  <!-- Hero -->
+  <section class="hero border-b border-slate">
+    <div class="mx-auto grid max-w-screen-xl items-center gap-12 px-4 pb-16 pt-12 md:px-6 md:pb-24 md:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+      <div data-reveal class="flex flex-col items-start gap-6">
+        <Eyebrow text="MicroTours · Para agencias de full days y tours" />
+        <h1 class="text-display text-white">Cupos y abonos de sus salidas, sin Excel.</h1>
+        <p class="text-body max-w-[50ch] text-smoke">
+          Vea cuántos cupos quedan en cada salida, registre los abonos y sepa cuánto
+          debe cada pasajero. Su cliente recibe un enlace donde ve su viaje y sube su
+          comprobante, y su guía sale con la lista en el celular.
+        </p>
+        <div class="flex flex-wrap items-center gap-6">
+          <Button href={contacto} target="_blank" rel="noopener noreferrer" variant="primary">
+            Probar gratis 14 días
+          </Button>
+          <Button href="#precio" variant="secondary">
+            Ver precio
+            <Chevron size={10} class="rotate-180" />
+          </Button>
+        </div>
+        <p class="font-mono text-small text-smoke">
+          Sin instalar nada · Le creamos su agencia el mismo día
+        </p>
+      </div>
+
+      <div data-reveal class="grid pb-8 pr-6 sm:pr-10">
+        <div class="col-start-1 row-start-1 self-start overflow-hidden rounded-card border border-slate shadow-2xl">
+          <Image src={capturaPanel} alt="Inicio de MicroTours: la próxima salida con sus cupos, lo cobrado en el mes y lo que le deben" widths={[640, 960, 1440]} sizes="(min-width: 1024px) 640px, 100vw" loading="eager" class="block h-auto w-full" />
+        </div>
+        <div class="col-start-1 row-start-1 -mr-6 mt-[38%] w-[30%] self-start justify-self-end overflow-hidden rounded-[1.25rem] border-4 border-carbon shadow-2xl sm:-mr-10">
+          <Image src={capturaCelular} alt="Enlace de la reserva en el celular del cliente: el tour, la fecha, el punto de recogida y el saldo" widths={[320, 480]} sizes="200px" loading="eager" class="block aspect-[9/16] h-auto w-full object-cover object-top" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo se usa -->
+  <section class="mx-auto max-w-screen-xl px-4 py-16 md:px-6 md:py-24">
+    <SectionHeader eyebrow="Cómo se usa" title="De la publicación al bus" description="Cinco pasos, cada uno con su botón. Los cupos, los saldos y lo cobrado se calculan solos." />
+    <ol data-reveal class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+      {dia.map((paso, i) => (
+        <li class="flex flex-col gap-3 border-t border-slate pt-4">
+          <span class="flex items-center gap-2 font-mono text-small text-violeta"><Chevron size={12} />{i + 1}</span>
+          <h3 class="text-h3 text-white">{paso.titulo}</h3>
+          <p class="text-small text-smoke">{paso.detalle}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Cupos: el bus de ejemplo -->
+  <section class="border-y border-slate bg-carbon">
+    <div class="mx-auto grid max-w-screen-xl items-center gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div data-reveal class="flex flex-col gap-4">
+        <Eyebrow text="Sin sobreventa" />
+        <h2 class="text-h2 text-white">El último cupo se vende una sola vez.</h2>
+        <p class="text-body max-w-[48ch] text-smoke">
+          Aunque usted y su vendedor reserven al mismo tiempo, cada reserva descuenta de
+          la salida al instante. Cuando se llena, no deja vender más. Pruébelo: toque un asiento libre.
+        </p>
+      </div>
+      <div data-reveal class="rounded-card border border-slate bg-void" data-bus>
+        <div class="flex items-center justify-between gap-4 border-b border-slate px-4 py-3">
+          <div class="flex min-w-0 flex-col">
+            <p class="truncate text-small font-medium text-white">Full day a Montañita · Sábado 05:00</p>
+            <p class="font-mono text-eyebrow text-smoke">Bus de {capacidad} asientos</p>
+          </div>
+          <p class="shrink-0 text-right">
+            <span class="font-display text-h3 text-white" data-free>{capacidad - vendidos}</span>
+            <span class="block font-mono text-eyebrow text-smoke">cupos libres</span>
+          </p>
+        </div>
+        <div class="grid grid-cols-5 gap-2 p-4 sm:gap-3">
+          {Array.from({ length: capacidad }, (_, i) => (
+            <button type="button" class="seat rounded-button border border-slate py-3 font-mono text-small" data-seat disabled={i < vendidos} aria-label={i < vendidos ? `Asiento ${i + 1}: vendido` : `Vender el asiento ${i + 1}`}>
+              {i + 1}
+            </button>
+          ))}
+        </div>
+        <div class="flex items-center justify-between gap-4 border-t border-slate px-4 py-3">
+          <p class="min-w-0 text-small text-smoke" aria-live="polite" data-log>Toque un asiento libre para venderlo.</p>
+          <button type="button" class="hidden shrink-0 font-mono text-eyebrow uppercase text-violeta transition-colors duration-150 ease-out hover:text-white" data-reset>Reiniciar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capturas reales -->
+  <section class="mx-auto flex max-w-screen-xl flex-col gap-12 px-4 py-16 md:px-6 md:py-24">
+    <SectionHeader eyebrow="Capturas reales" title="Así se ve con una agencia de ejemplo" description="Capturas del sistema con datos inventados. Su cuenta lleva su logo, sus tours y sus precios." />
+    <figure data-reveal class="grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]">
+      <div class="overflow-hidden rounded-card border border-slate">
+        <Image src={capturaReserva} alt="Reserva de una familia de 7 con su abono, el saldo y el comprobante que subió el cliente" widths={[640, 960, 1440]} sizes="(min-width: 1024px) 720px, 100vw" loading="lazy" class="block h-auto w-full" />
+      </div>
+      <figcaption class="flex flex-col gap-4">
+        <h3 class="text-h3 text-white">Una familia, una sola reserva</h3>
+        <ul class="flex flex-col gap-3">
+          {[
+            "4 adultos y 3 niños, con el precio de cada uno",
+            "Abonó $78: ve lo pagado y el saldo de $100",
+            "El cliente subió su comprobante desde el enlace: lo valida con un toque",
+            "Los nombres de los pasajeros los completa usted o su cliente",
+          ].map((item) => (
+            <li class="flex items-start gap-2 text-small text-white"><Chevron size={12} color="senal" class="mt-1" />{item}</li>
+          ))}
+        </ul>
+      </figcaption>
+    </figure>
+    <figure data-reveal class="grid items-center gap-8 lg:grid-cols-[1fr_1.5fr]">
+      <figcaption class="order-2 flex flex-col gap-4 lg:order-1">
+        <h3 class="text-h3 text-white">La lista del guía</h3>
+        <p class="text-small text-smoke">
+          Cada grupo con quién responde, su punto de encuentro y si todavía debe. El guía
+          marca a quien sube al bus desde su celular, o la imprime.
+        </p>
+      </figcaption>
+      <div class="order-1 overflow-hidden rounded-card border border-slate lg:order-2">
+        <Image src={capturaLista} alt="Lista de pasajeros de una salida, agrupados por reserva, con lo que debe cada grupo" widths={[640, 960, 1440]} sizes="(min-width: 1024px) 720px, 100vw" loading="lazy" class="block h-auto w-full" />
+      </div>
+    </figure>
+  </section>
+
+  <!-- Roles -->
+  <section class="mx-auto max-w-screen-xl px-4 pb-16 md:px-6 md:pb-24">
+    <SectionHeader eyebrow="Quién hace qué" title="Cada uno ve lo suyo." />
+    <div data-reveal class="mt-12 grid gap-6 md:grid-cols-3">
+      {roles.map((r) => (
+        <div class="flex flex-col gap-4 rounded-card border border-slate p-6">
+          <h3 class="text-h3 text-white">{r.quien}</h3>
+          <ul class="flex flex-col gap-3">
+            {r.puede.map((p) => (<li class="flex items-start gap-2 text-small text-white"><Chevron size={12} class="mt-1" />{p}</li>))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Precio -->
+  <section id="precio" class="scroll-mt-16 border-y border-slate bg-carbon">
+    <div class="mx-auto grid max-w-screen-xl gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+      <div data-reveal class="flex flex-col gap-6">
+        <Eyebrow text="Precio" />
+        <h2 class="text-h2 text-white">Pruébelo gratis con sus propias salidas.</h2>
+        <p class="text-body max-w-[48ch] text-smoke">
+          Le creamos su agencia el mismo día, sin costo de instalación. La usa 14 días
+          y, si le sirve, sigue con la mensualidad. Si no, no paga nada. Sin permanencia.
+        </p>
+        <div class="flex flex-wrap items-center gap-6">
+          <Button href={contacto} target="_blank" rel="noopener noreferrer" variant="primary">Empezar mi prueba gratis</Button>
+        </div>
+      </div>
+      <div data-reveal class="flex flex-col rounded-card border border-violeta bg-void">
+        <div class="grid grid-cols-2 border-b border-slate">
+          <div class="flex flex-col gap-1 border-r border-slate p-6">
+            <p class="font-mono text-eyebrow uppercase text-smoke">Prueba</p>
+            <p class="font-display text-h2 text-white">{plan.prueba} días<span class="text-h3 text-smoke"> gratis</span></p>
+          </div>
+          <div class="flex flex-col gap-1 p-6">
+            <p class="font-mono text-eyebrow uppercase text-smoke">Después</p>
+            <p class="font-display text-h2 text-white">{precio(plan.mensual)}<span class="text-h3 text-smoke">/mes</span></p>
+          </div>
+        </div>
+        <p class="border-b border-slate p-6 text-small text-smoke">
+          Más IVA. Incluye <span class="text-white">5 usuarios</span>, alojamiento, actualizaciones, respaldo diario y soporte por WhatsApp.
+        </p>
+        <ul class="grid gap-3 p-6 sm:grid-cols-2">
+          {plan.incluye.map((item) => (<li class="flex items-start gap-2 text-small text-white"><Chevron size={12} color="senal" class="mt-1" />{item}</li>))}
+        </ul>
+        <dl class="flex flex-col gap-2 border-t border-slate p-6">
+          {plan.complementos.map((c) => (
+            <div class="flex items-baseline justify-between gap-4 text-small"><dt class="text-smoke">{c.nombre}</dt><dd class="shrink-0 font-mono text-white">{c.precio}</dd></div>
+          ))}
+        </dl>
+        <a href={waLink("Hola, vi MicroTours y necesito un sistema a la medida para mi agencia.")} target="_blank" rel="noopener noreferrer" class="flex items-baseline justify-between gap-4 border-t border-slate p-6 text-small text-smoke transition-colors duration-150 ease-out hover:text-white">
+          ¿Necesita algo a la medida para su agencia?
+          <span class="shrink-0 font-mono text-white">Desde ${aMedida.desde}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="mx-auto max-w-screen-xl px-4 py-16 md:px-6 md:py-24">
+    <SectionHeader eyebrow="Preguntas frecuentes" title="Antes de empezar" />
+    <div class="mt-12 flex max-w-[75ch] flex-col gap-4">
+      {preguntas.map((item) => (
+        <details class="group rounded-card border border-slate bg-carbon p-6">
+          <summary class="text-body flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-white">
+            {item.pregunta}
+            <span class="font-mono text-smoke transition-transform duration-150 ease-out group-open:rotate-45">+</span>
+          </summary>
+          <p class="text-small mt-4 text-smoke">{item.respuesta}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <CtaFinal titulo="Escríbanos y hoy mismo le creamos su agencia." mensaje={plan.mensaje} />
+</Layout>
+
+<style>
+  .hero {
+    background: linear-gradient(180deg, var(--void) 0%, var(--carbon) 100%);
+  }
+  .seat {
+    color: var(--white);
+    background: var(--carbon);
+    cursor: pointer;
+    transition: border-color var(--transition-hover), background-color var(--transition-hover);
+  }
+  .seat:hover:not(:disabled) {
+    border-color: var(--violeta);
+  }
+  .seat:disabled {
+    cursor: default;
+    color: var(--smoke);
+    background: color-mix(in srgb, var(--violeta) 22%, var(--void));
+    border-color: transparent;
+  }
+</style>
+
+<script>
+  const bus = document.querySelector<HTMLElement>("[data-bus]");
+  if (bus) {
+    const seats = [...bus.querySelectorAll<HTMLButtonElement>("[data-seat]")];
+    const free = bus.querySelector<HTMLElement>("[data-free]")!;
+    const log = bus.querySelector<HTMLElement>("[data-log]")!;
+    const reset = bus.querySelector<HTMLButtonElement>("[data-reset]")!;
+    const initial = seats.map((s) => s.disabled);
+    const intro = log.textContent;
+    const count = () => seats.filter((s) => !s.disabled).length;
+
+    for (const seat of seats) {
+      seat.addEventListener("click", () => {
+        if (seat.disabled) return;
+        seat.disabled = true;
+        seat.setAttribute("aria-label", `Asiento ${seat.textContent?.trim()}: vendido`);
+        const n = count();
+        free.textContent = String(n);
+        log.textContent = n ? `Vendido el asiento ${seat.textContent?.trim()}. Quedan ${n}.` : "Salida llena: ya no se puede vender otro cupo.";
+        reset.classList.remove("hidden");
+      });
+    }
+    reset.addEventListener("click", () => {
+      seats.forEach((s, i) => {
+        s.disabled = initial[i];
+        s.setAttribute("aria-label", initial[i] ? `Asiento ${i + 1}: vendido` : `Vender el asiento ${i + 1}`);
+      });
+      free.textContent = String(count());
+      log.textContent = intro;
+      reset.classList.add("hidden");
+    });
+  }
+</script>

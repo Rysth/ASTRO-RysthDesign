@@ -1,5 +1,5 @@
 import type { ImageMetadata } from "astro";
-import microtours from "@/assets/images/trabajos/microtours.webp";
+import microtoursPanel from "@/assets/images/trabajos/microtours-panel.png";
 import microerpProductos from "@/assets/images/trabajos/microerp-productos.png";
 
 export interface Complemento {
@@ -79,29 +79,30 @@ const todos: Plan[] = [
   {
     slug: "microtours",
     nombre: "MicroTours",
-    // Oculto desde el 5 dic 2026: por ahora solo se vende MicroERP.
-    oculto: true,
-    categoria: "Sistema de reservas",
-    captura: microtours,
-    capturaAlt: "Web de reservas de MicroTours para una agencia de tours",
-    mensaje: "Hola, me interesa MicroTours para mi agencia. ¿Me muestras una demo?",
-    setup: 300,
-    mensual: 25,
-    nota: "Lanzamiento · primeros 2 clientes",
+    categoria: "Cupos, reservas y abonos para agencias",
+    captura: microtoursPanel,
+    capturaAlt: "Inicio de MicroTours con la próxima salida, sus cupos libres, lo cobrado en el mes y lo que deben los clientes",
+    landing: "/microtours",
+    mensaje: "Hola, vi MicroTours en su web y quiero probarlo gratis 14 días con mi agencia.",
+    setup: 0,
+    mensual: 19.99,
+    prueba: 14,
+    nota: "14 días gratis · sin instalación",
     paraQuien:
-      "Para agencias de viajes y operadoras turísticas que venden excursiones con cupos limitados. Vende asientos por salida desde tu web y desde WhatsApp, sin sobreventa.",
+      "Para agencias y operadoras que venden full days y tours en grupo. Ve cuántos cupos quedan en cada salida, registra los abonos y sabe cuánto debe cada pasajero. Su cliente recibe un enlace donde ve su viaje y sube su comprobante.",
     incluye: [
-      "Web de reservas para tu agencia, sin que el cliente cree cuenta",
-      "Cupos por salida, cero sobreventa",
-      "Ticket en PDF con QR que el guía valida desde el celular",
-      "Abonos parciales, comprobantes y cobro de saldo al abordar",
-      "Manifiesto de pasajeros listo para imprimir",
-      "Roles para dueño, vendedor y guía",
-      "Reportes de ventas por vendedor y por fechas",
+      "Cupos de cada salida, sin vender uno de más",
+      "Grupos y familias en una sola reserva",
+      "Abonos y saldo de cada pasajero",
+      "Enlace para su cliente: ve su viaje y sube su comprobante",
+      "Puntos de encuentro con su hora, y el bus de cada salida",
+      "Lista de pasajeros para el guía, en el celular o impresa",
+      "5 usuarios: administrador, vendedores y guías",
+      "Una guía paso a paso al entrar, y soporte por WhatsApp",
     ],
     complementos: [
-      { nombre: "Pago con tarjeta (Payphone)", precio: "+$50 · $10/mes" },
-      { nombre: "Facturación electrónica SRI", precio: "desde $15/mes" },
+      { nombre: "Usuario extra (5 incluidos)", precio: "+$2.99/mes" },
+      { nombre: "Ajustes a su agencia: campos, reportes o pantallas propias", precio: "se cotiza aparte" },
     ],
   },
 ];
