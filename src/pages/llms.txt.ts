@@ -38,7 +38,7 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "## MicroTours",
     "",
-    `- [MicroTours](${abs("/microtours/")}): sistema web para agencias y operadoras de Ecuador que venden full days y tours en grupo. Controla los cupos de cada salida sin sobreventa, reservas de grupos o familias con abonos y saldo, un enlace donde el cliente ve su viaje y sube su comprobante, y la lista de pasajeros del guía por punto de encuentro. Cada agencia tiene su propia cuenta en tours.rysthdesign.com. 14 días gratis, luego $19.99 al mes más IVA con 5 usuarios ($2.99 por usuario extra); sin instalación ni permanencia.`,
+    `- [MicroTours](${abs("/microtours/")}): sistema web para agencias y operadoras de Ecuador que venden full days y tours en grupo. Controla los cupos de cada salida sin sobreventa, reservas de grupos o familias con abonos y saldo, un enlace donde el cliente ve su viaje y sube su comprobante, y la lista de pasajeros del guía por punto de encuentro. Cada agencia tiene su propia cuenta en tours.rysthdesign.com. 14 días gratis (hasta 30 si la primera salida es después). Plan Agencia: $29 al mes más IVA, hasta 300 pasajeros al mes y 5 usuarios ($2.99 por usuario extra). Plan Operadora: $49 al mes más IVA, más de 300 pasajeros y usuarios ilimitados. Las 3 primeras agencias pagan $19.99 al mes más IVA por 12 meses en el plan Agencia. Sin instalación ni permanencia.`,
     "",
     "## Firma electrónica",
     "",

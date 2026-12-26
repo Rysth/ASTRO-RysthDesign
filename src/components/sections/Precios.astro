@@ -93,7 +93,7 @@ import { waLink } from "@/data/site.ts";
                     {plan.niveles.map((n) => (
                       <div class="flex items-baseline justify-between gap-4 text-small">
                         <dt class="text-white">Plan {n.nombre}</dt>
-                        <dd class="shrink-0 font-mono text-smoke">${n.mensual}/mes · ${n.anual}/año</dd>
+                        <dd class="shrink-0 font-mono text-smoke">${n.mensual}/mes{n.anual && ` · $${n.anual}/año`}</dd>
                       </div>
                     ))}
                   </dl>
@@ -116,7 +116,7 @@ import { waLink } from "@/data/site.ts";
             </dl>
             <p class="text-small text-smoke">
               {plan.slug === "microtours"
-                ? "Más IVA. Sin instalación ni permanencia: lo prueba 14 días con sus propias salidas y decide si continúa."
+                ? `Más IVA. Sin instalación ni permanencia: lo prueba 14 días con sus propias salidas (hasta 30 si su primera salida es después). ${plan.fundador}`
                 : `Implementación remota en un solo pago, con tus productos cargados y te enseñamos a usarlo. O ${precio(plan.anual!)} por un año, con la implementación incluida.`}
             </p>
           </div>

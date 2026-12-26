@@ -15,6 +15,7 @@ import capturaLista from "@/assets/images/trabajos/microtours-lista.png";
 
 const plan = planes.find((p) => p.slug === "microtours")!;
 const contacto = waLink(plan.mensaje);
+const [agencia, operadora] = plan.niveles!;
 
 // Una salida de ejemplo: cada asiento es un cupo; tocar uno lo vende.
 const capacidad = 20;
@@ -62,7 +63,7 @@ const preguntas = [
   {
     pregunta: "¿Cómo lo pruebo?",
     respuesta:
-      "Escríbanos por WhatsApp el nombre de su agencia y su correo. Le creamos su cuenta el mismo día y la usa gratis 14 días con sus propias salidas. Al entrar, una guía paso a paso le muestra por dónde empezar.",
+      "Escríbanos por WhatsApp el nombre de su agencia y su correo. Le creamos su cuenta el mismo día y la usa gratis 14 días con sus propias salidas; si su primera salida es después, la extendemos hasta 30. Al entrar, una guía paso a paso le muestra por dónde empezar.",
   },
   {
     pregunta: "¿Tengo que instalar algo?",
@@ -70,7 +71,7 @@ const preguntas = [
   },
   {
     pregunta: "¿Cuánto cuesta después de la prueba?",
-    respuesta: `${precio(plan.mensual)} al mes más IVA, con 5 usuarios incluidos. Cada usuario extra cuesta $2.99 al mes. No hay costo de instalación ni permanencia.`,
+    respuesta: `Plan Agencia: ${precio(agencia.mensual)} al mes más IVA, hasta 300 pasajeros al mes y 5 usuarios (cada usuario extra, $2.99). Plan Operadora: ${precio(operadora.mensual)} al mes más IVA, para más de 300 pasajeros y con usuarios ilimitados. No hay costo de instalación ni permanencia. ${plan.fundador}`,
   },
   {
     pregunta: "¿Mis clientes tienen que crear una cuenta?",
@@ -279,25 +280,25 @@ const schemaPreguntas = {
         <h2 class="text-h2 text-white">Pruébelo gratis con sus propias salidas.</h2>
         <p class="text-body max-w-[48ch] text-smoke">
           Le creamos su agencia el mismo día, sin costo de instalación. La usa 14 días
-          y, si le sirve, sigue con la mensualidad. Si no, no paga nada. Sin permanencia.
+          (hasta 30 si su primera salida es después) y, si le sirve, sigue con la mensualidad. Si no, no paga nada. Sin permanencia.
         </p>
         <div class="flex flex-wrap items-center gap-6">
           <Button href={contacto} target="_blank" rel="noopener noreferrer" variant="primary">Empezar mi prueba gratis</Button>
         </div>
       </div>
       <div data-reveal class="flex flex-col rounded-card border border-violeta bg-void">
-        <div class="grid grid-cols-2 border-b border-slate">
-          <div class="flex flex-col gap-1 border-r border-slate p-6">
-            <p class="font-mono text-eyebrow uppercase text-smoke">Prueba</p>
-            <p class="font-display text-h2 text-white">{plan.prueba} días<span class="text-h3 text-smoke"> gratis</span></p>
-          </div>
-          <div class="flex flex-col gap-1 p-6">
-            <p class="font-mono text-eyebrow uppercase text-smoke">Después</p>
-            <p class="font-display text-h2 text-white">{precio(plan.mensual)}<span class="text-h3 text-smoke">/mes</span></p>
-          </div>
+        <div class="grid border-b border-slate sm:grid-cols-2">
+          {plan.niveles!.map((n) => (
+            <div class="flex flex-col gap-2 border-b border-slate p-6 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
+              <p class="font-mono text-eyebrow uppercase text-smoke">Plan {n.nombre}</p>
+              <p class="font-display text-h2 text-white">{precio(n.mensual)}<span class="text-h3 text-smoke">/mes</span></p>
+              <p class="text-small text-smoke">{n.incluye.join(". ")}.</p>
+            </div>
+          ))}
         </div>
+        <p class="border-b border-slate p-6 text-small text-white">{plan.fundador}</p>
         <p class="border-b border-slate p-6 text-small text-smoke">
-          Más IVA. Incluye <span class="text-white">5 usuarios</span>, alojamiento, actualizaciones, respaldo diario y soporte por WhatsApp.
+          Más IVA. {plan.prueba} días gratis. Los dos planes incluyen alojamiento, actualizaciones, respaldo diario y soporte por WhatsApp.
         </p>
         <ul class="grid gap-3 p-6 sm:grid-cols-2">
           {plan.incluye.map((item) => (<li class="flex items-start gap-2 text-small text-white"><Chevron size={12} color="senal" class="mt-1" />{item}</li>))}

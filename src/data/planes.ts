@@ -11,7 +11,7 @@ export interface Complemento {
 export interface Nivel {
   nombre: string;
   mensual: number;
-  anual: number;
+  anual?: number;
   incluye: string[];
 }
 
@@ -36,6 +36,8 @@ export interface Plan {
   // Días de prueba gratis (solo suscripción).
   prueba?: number;
   niveles?: Nivel[];
+  // Precio especial para los primeros clientes.
+  fundador?: string;
   // Escalón de precio: se respeta hacia atrás para quien ya entró.
   nota: string;
   paraQuien: string;
@@ -85,7 +87,12 @@ const todos: Plan[] = [
     landing: "/microtours",
     mensaje: "Hola, vi MicroTours en su web y quiero probarlo gratis 14 días con mi agencia.",
     setup: 0,
-    mensual: 19.99,
+    mensual: 29,
+    niveles: [
+      { nombre: "Agencia", mensual: 29, incluye: ["Hasta 300 pasajeros al mes", "5 usuarios"] },
+      { nombre: "Operadora", mensual: 49, incluye: ["Más de 300 pasajeros al mes", "Usuarios ilimitados"] },
+    ],
+    fundador: "Precio fundador: $19.99/mes + IVA por 12 meses para las 3 primeras agencias, en el plan Agencia, a cambio de su opinión y un testimonio.",
     prueba: 14,
     nota: "14 días gratis · sin instalación",
     paraQuien:
@@ -97,11 +104,11 @@ const todos: Plan[] = [
       "Enlace para su cliente: ve su viaje y sube su comprobante",
       "Puntos de encuentro con su hora, y el bus de cada salida",
       "Lista de pasajeros para el guía, en el celular o impresa",
-      "5 usuarios: administrador, vendedores y guías",
+      "Usuarios para el administrador, vendedores y guías",
       "Una guía paso a paso al entrar, y soporte por WhatsApp",
     ],
     complementos: [
-      { nombre: "Usuario extra (5 incluidos)", precio: "+$2.99/mes" },
+      { nombre: "Usuario extra en el plan Agencia", precio: "+$2.99/mes" },
       { nombre: "Ajustes a su agencia: campos, reportes o pantallas propias", precio: "se cotiza aparte" },
     ],
   },
