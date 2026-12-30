@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Guia.astro
-title: "Cómo llevar el inventario de un negocio pequeño (método simple) | RysthDesign"
+title: "Cómo llevar el inventario de tu negocio | RysthDesign"
 description: "Un método simple para llevar el inventario de un negocio pequeño: códigos, variantes por talla o color, entradas y salidas, conteos y reposición. Sin cuaderno ni Excel desordenado."
 h1: "Cómo llevar el inventario de un negocio pequeño"
 resumen: "Para llevar bien el inventario de un negocio pequeño necesitas cinco cosas: un código para cada producto (y cada talla o color), un conteo inicial, registrar cada entrada (compras) y cada salida (entregas), contar de nuevo cada cierto tiempo y saber qué reponer antes de que se acabe. Lo importante no es la herramienta, sino que cada movimiento quede anotado en un solo lugar."

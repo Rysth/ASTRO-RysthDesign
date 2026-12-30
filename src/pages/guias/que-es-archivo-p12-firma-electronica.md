@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Guia.astro
-title: "Qué es el archivo .p12 de la firma electrónica y cómo usarlo | RysthDesign"
+title: "Qué es el archivo .p12 y cómo usarlo | RysthDesign"
 description: "Qué es el archivo .p12 de tu firma electrónica, para qué sirve su clave, cómo firmar un PDF o facturar en el SRI con él, y cómo cuidarlo para que nadie firme por ti."
 h1: "Qué es el archivo .p12 de la firma electrónica y cómo usarlo"
 resumen: "El archivo .p12 es tu firma electrónica en forma de archivo: guarda tu certificado digital y tu clave privada, protegidos con una contraseña. Con él firmas PDF y emites facturas electrónicas en el SRI. Para usarlo siempre necesitas el archivo y su clave, por eso hay que guardarlos bien y no compartirlos."

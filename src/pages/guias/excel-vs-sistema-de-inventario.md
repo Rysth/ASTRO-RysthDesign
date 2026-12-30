@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Guia.astro
-title: "Excel o sistema de inventario: cuándo te conviene cambiar | RysthDesign"
+title: "Excel o sistema de inventario: cuál usar | RysthDesign"
 description: "Hasta dónde sirve Excel para llevar ventas, pedidos e inventario, las señales de que ya no te alcanza y cómo pasar a un sistema sin perder tus productos ni tus datos."
 h1: "Excel o sistema de inventario: cuándo te conviene cambiar"
 resumen: "Excel sirve para empezar: pocos productos, pocas ventas al día y una sola persona anotando. Te conviene pasar a un sistema cuando vendes por varios canales, atiendes con más personas, tienes abonos o pedidos pendientes, o tu stock ya no coincide con lo que hay en la bodega. Tus productos de Excel no se pierden: se pueden cargar al sistema."

@@ -47,7 +47,7 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "## Desarrollo web",
     "",
-    `- [Desarrollo web y sistemas a medida en Guayaquil](${abs("/desarrollo-web-guayaquil/")}): sistemas web a medida (paneles de administración, pagos en línea, integraciones) desde USD ${aMedida.desde}, con propuesta por escrito.`,
+    `- [Diseño de páginas web y desarrollo web en Guayaquil](${abs("/desarrollo-web-guayaquil/")}): sistemas web a medida (paneles de administración, pagos en línea, integraciones) desde USD ${aMedida.desde}, con propuesta por escrito.`,
     "",
     "## Guías",
     "",

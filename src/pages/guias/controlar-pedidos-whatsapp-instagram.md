@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Guia.astro
-title: "Cómo controlar los pedidos de WhatsApp e Instagram sin perder ninguno | RysthDesign"
+title: "Cómo controlar pedidos de WhatsApp e Instagram | RysthDesign"
 description: "Cómo ordenar los pedidos que te llegan por WhatsApp, Instagram, Facebook y TikTok para no olvidar entregas ni cobros: un número por pedido, estados claros y un solo lugar."
 h1: "Cómo controlar los pedidos que te llegan por WhatsApp e Instagram"
 resumen: "Para no perder pedidos de redes sociales, pásalos todos a un solo lugar apenas el cliente confirma: dale a cada uno un número, anota qué pidió, cuánto pagó y si ya lo entregaste. Revisa cada día la lista de lo que falta cobrar y entregar. El chat sirve para conversar; el control del pedido tiene que vivir fuera del chat."

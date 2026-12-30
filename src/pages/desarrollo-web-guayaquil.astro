@@ -57,6 +57,14 @@ const preguntas = [
     respuesta: "Sí. El código es tuyo una vez pagado en su totalidad, y el dominio se registra a tu nombre.",
   },
   {
+    pregunta: "¿Mi página web va a aparecer en Google?",
+    respuesta: "La dejamos preparada para eso: carga rápido, se ve bien en el celular y cada página tiene su título, su descripción y su lugar en el mapa del sitio. La posición no la puede garantizar nadie, porque depende de la competencia, de lo que publiques y del tiempo.",
+  },
+  {
+    pregunta: "¿Puedo tener una página web sin un sistema a medida?",
+    respuesta: "Sí. Si solo necesitas mostrar tu negocio, tus servicios y cómo contactarte, te basta una página web. Cuéntanos por WhatsApp y te la cotizamos.",
+  },
+  {
     pregunta: "¿Y si lo que necesito ya existe?",
     respuesta: "Si vendes por redes, WhatsApp o en tu local, quizá te sirva MicroERP, nuestro sistema listo para usar, con un precio menor que uno a medida.",
   },
@@ -97,14 +105,14 @@ const schemaMigas = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Inicio", item: new URL("/", Astro.site).toString() },
-    { "@type": "ListItem", position: 2, name: "Desarrollo web en Guayaquil", item: url },
+    { "@type": "ListItem", position: 2, name: "Diseño de páginas web en Guayaquil", item: url },
   ],
 };
 ---
 
 <Layout
-  title="Desarrollo web y sistemas a medida en Guayaquil | RysthDesign"
-  description={`Desarrollo de sistemas web a medida en Guayaquil y todo Ecuador: paneles de administración, pagos en línea, integraciones con el SRI y sitios rápidos. Desde USD ${aMedida.desde}, con propuesta por escrito.`}
+  title="Diseño de páginas web en Guayaquil | RysthDesign"
+  description="Diseño de páginas web y sistemas a medida en Guayaquil para negocios de todo Ecuador. Sitios rápidos, preparados para Google. Cotiza por WhatsApp."
   image="/og/desarrollo-web.png"
 >
   <Fragment slot="head">
@@ -116,7 +124,7 @@ const schemaMigas = {
   <section class="hero border-b border-slate">
     <div class="mx-auto flex max-w-screen-xl flex-col items-start gap-6 px-4 pb-16 pt-12 md:px-6 md:pb-24 md:pt-16">
       <Eyebrow text="Guayaquil · Todo Ecuador" />
-      <h1 class="text-display max-w-[18ch] text-white">Desarrollo web y sistemas a medida en Guayaquil</h1>
+      <h1 class="text-display max-w-[18ch] text-white">Diseño de páginas web y desarrollo web en Guayaquil</h1>
       <p class="text-body max-w-[60ch] text-smoke">
         Hacemos sistemas web para negocios que necesitan algo propio: paneles de administración, pagos en línea,
         integraciones y sitios rápidos. Somos RysthDesign, de Guayaquil, y trabajamos con negocios de todo Ecuador.
@@ -131,6 +139,34 @@ const schemaMigas = {
         </Button>
       </div>
       <p class="font-mono text-small text-smoke">Desde USD {aMedida.desde} · Propuesta con alcance y precio por escrito</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-screen-xl px-4 pt-16 md:px-6 md:pt-24" aria-labelledby="diseno">
+    <h2 id="diseno" class="text-h2 text-white">Diseño de páginas web en Guayaquil</h2>
+    <div class="mt-6 flex max-w-[70ch] flex-col gap-4 text-body text-smoke">
+      <p>
+        Si te buscan en Google y no apareces, o tu página tarda en abrir desde el celular, puedes perder clientes antes
+        de que te escriban. Hacemos páginas web para negocios pequeños que quieren mostrar lo que venden y recibir
+        mensajes: qué ofreces, dónde estás, tus trabajos y un botón que abre tu WhatsApp.
+      </p>
+      <p>
+        Las construimos livianas, para que carguen rápido incluso con datos móviles, y las probamos en la pantalla del
+        celular, desde donde te suelen visitar.
+      </p>
+      <p>
+        También las dejamos preparadas para Google: cada página con su título y su descripción, direcciones claras, mapa
+        del sitio y los datos de tu negocio en el formato que los buscadores entienden. Si tienes local, te conviene
+        además un perfil de Google Business con tu dirección y horario, para salir en el mapa.
+      </p>
+      <p>
+        Nadie serio te puede garantizar el primer lugar: depende de tu competencia y del tiempo. Lo que sí hacemos es que
+        tu página no sea el obstáculo.
+      </p>
+      <p>
+        Estamos en Guayaquil y trabajamos en línea con negocios de todo Ecuador. Cuéntanos qué vendes y te decimos qué
+        necesitas.
+      </p>
     </div>
   </section>
 

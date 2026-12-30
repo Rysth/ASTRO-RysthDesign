@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Guia.astro
-title: "Cómo no perder los comprobantes de transferencia de tus clientes | RysthDesign"
+title: "Cómo guardar comprobantes de transferencia | RysthDesign"
 description: "Cómo pedir, verificar y guardar los comprobantes de transferencia de tus clientes para saber quién pagó, quién abonó y quién te debe, y no caer en capturas falsas."
 h1: "Cómo no perder los comprobantes de transferencia de tus clientes"
 resumen: "Pide a tus clientes que pongan el número de pedido en la descripción de la transferencia, verifica siempre en tu banca que el dinero llegó (una captura no es prueba de pago) y guarda cada comprobante junto al pedido al que corresponde, no en el chat. Registra cada pago, aunque sea un abono, para saber en todo momento cuánto te deben."

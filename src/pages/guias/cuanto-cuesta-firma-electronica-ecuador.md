@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Guia.astro
-title: "¿Cuánto cuesta la firma electrónica en Ecuador? Precios 2026 | RysthDesign"
+title: "Precio de la firma electrónica en Ecuador 2026 | RysthDesign"
 description: "Precios de la firma electrónica en Ecuador por vigencia (7 días, 30 días, 1 a 5 años), el precio por año de cada una y cómo elegir la que te conviene sin pagar de más."
 h1: "¿Cuánto cuesta la firma electrónica en Ecuador?"
 resumen: "Con RysthDesign, la firma electrónica en archivo .p12 cuesta $8.50 la de 7 días, $10.50 la de 30 días, $18.50 la de 1 año, $28.50 la de 2 años y $52.50 la de 5 años. Son precios finales, sin IVA aparte. Para facturar conviene la de 1 año o más: mientras más larga, menos pagas por año."

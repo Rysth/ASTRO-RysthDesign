@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Guia.astro
-title: "Cómo sacar la firma electrónica en Ecuador (2026): requisitos y pasos | RysthDesign"
+title: "Sacar la firma electrónica en Ecuador: pasos | RysthDesign"
 description: "Cómo sacar tu firma electrónica en Ecuador desde el celular, sin ir a una oficina: requisitos, los 5 pasos, cuánto cuesta y los errores que te pueden hacer perder dinero."
 h1: "Cómo sacar la firma electrónica en Ecuador, paso a paso"
 resumen: "Para sacar la firma electrónica en Ecuador como persona natural necesitas tu cédula vigente, un correo y un celular propios, y un teléfono con cámara. La pides a un distribuidor autorizado, pagas, validas tu identidad con una foto desde el celular (biometría) y descargas tu archivo .p12 con su clave. Todo se hace en línea, desde cualquier ciudad."

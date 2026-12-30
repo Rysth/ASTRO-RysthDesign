@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Guia.astro
-title: "Firma electrónica para facturar en el SRI: qué necesitas | RysthDesign"
+title: "Firma electrónica para facturar en el SRI | RysthDesign"
 description: "Qué firma electrónica sirve para la facturación electrónica del SRI en Ecuador, por qué debe llevar tu RUC, qué vigencia conviene y qué más necesitas para emitir tus facturas."
 h1: "Firma electrónica para facturar en el SRI: qué necesitas"
 resumen: "Para emitir facturas electrónicas en Ecuador necesitas una firma electrónica emitida con tu RUC (cédula + 001), normalmente en archivo .p12, y un sistema de facturación donde cargarla. La firma es la que da validez legal a cada factura que envías al SRI. Si la pides sin RUC, no sirve para facturar."
